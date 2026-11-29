@@ -234,6 +234,22 @@ function finishPoll() {
   pollhead.textContent = 'Poll complete';
   pollq.textContent = `Score: ${pollScore} / ${poll.questions.length}`;
   pollopts.innerHTML = '';
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = 'Share result to the community (anonymous)';
+  b.style.cssText = 'border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-size:12.5px;cursor:pointer';
+  b.onclick = async () => {
+    b.disabled = true;
+    try {
+      const r = await fetch('https://bot.162.35.40.27.sslip.io/web-chat/poll-result', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pollId: poll.pollId, score: pollScore, total: poll.questions.length })
+      });
+      const d = await r.json();
+      b.textContent = d.ok ? 'Shared anonymously.' : (d.error || 'Could not share.');
+    } catch (e) { b.textContent = 'Could not share just now.'; }
+  };
+  pollopts.appendChild(b);
   pollfoot.textContent = 'Want another? Tap Quiz me again, or ask a question below.';
 }
 </script>
