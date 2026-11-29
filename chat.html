@@ -32,6 +32,19 @@
 .chatbar input:focus{border-color:var(--yellow)}
 .chatbar button{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:0 18px;font-weight:700;cursor:pointer}
 .chatbar button:disabled{opacity:.6;cursor:wait}
+.shareline{display:flex;align-items:center;gap:7px;padding:0 14px 8px;font-size:12px;color:var(--muted)}
+.shareline input{accent-color:var(--yellow)}
+.pollpanel{padding:12px 14px;border-top:1px solid var(--line);background:#fbfcfe;display:none}
+.pollpanel.on{display:block}
+.pollhead{font-size:12px;font-weight:800;color:var(--navy);letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}
+.pollq{font-size:14px;line-height:1.5;margin-bottom:9px}
+.pollopts{display:grid;gap:6px}
+.pollopts button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;font-size:13.5px;cursor:pointer}
+.pollopts button:hover{border-color:var(--yellow);background:var(--yellow-soft)}
+.pollopts button:disabled{cursor:default;opacity:.75}
+.pollopts button.good{background:#e6f4ea;border-color:var(--green)}
+.pollopts button.bad{background:#fdecea;border-color:#c0392b}
+.pollfoot{font-size:12.5px;color:var(--muted);margin-top:8px;min-height:18px}
 @media(max-width:600px){.chatbar button{padding:0 13px}.bubble{max-width:92%}}
 </style>
 </head>
@@ -64,14 +77,22 @@
     <div class="quick">
       <button type="button">Where are the notes?</button>
       <button type="button">Do we have BMC?</button>
-      <button type="button">Quiz me on BMC</button>
+      <button type="button" data-poll="medicine">Quiz me on BMC</button>
       <button type="button">What's in the PHARM D bank?</button>
     </div>
+    <label class="shareline"><input type="checkbox" id="share"> Share my question and the answer to the public anonymous Q&amp;A page, and post the question to the community group anonymously</label>
     <form class="chatbar" id="bar">
       <input id="msg" autocomplete="off" maxlength="500" placeholder="Type your question..." aria-label="Your question">
       <button type="submit" id="send">Send</button>
     </form>
+    <div class="pollpanel" id="pollpanel">
+      <div class="pollhead" id="pollhead"></div>
+      <div class="pollq" id="pollq"></div>
+      <div class="pollopts" id="pollopts"></div>
+      <div class="pollfoot" id="pollfoot"></div>
+    </div>
   </div>
+  <p style="margin-top:14px;font-size:13px;color:var(--muted)"><a href="answers.html" style="text-decoration:underline">Read the public anonymous Q&amp;A</a></p>
 </main>
 
 <script>
@@ -122,7 +143,7 @@ async function ask(q) {
     const r = await fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: q, sessionId: sid, phone: phoneEl.value.trim() })
+      body: JSON.stringify({ message: q, sessionId: sid, phone: phoneEl.value.trim(), public: document.getElementById('share').checked })
     });
     const data = await r.json();
     typing.remove();
@@ -141,7 +162,80 @@ async function ask(q) {
   }
 }
 bar.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
-document.querySelectorAll('.quick button').forEach(b => b.addEventListener('click', () => ask(b.textContent)));
+document.querySelectorAll('.quick button').forEach(b => b.addEventListener('click', () => {
+  if (b.dataset.poll) startPoll(b.dataset.poll);
+  else ask(b.textContent);
+}));
+
+const panel = document.getElementById('pollpanel');
+const pollhead = document.getElementById('pollhead');
+const pollq = document.getElementById('pollq');
+const pollopts = document.getElementById('pollopts');
+const pollfoot = document.getElementById('pollfoot');
+let poll = null, pollN = 0, pollScore = 0;
+
+async function startPoll(course) {
+  pollhead.textContent = 'Loading a poll from the live bank...';
+  panel.classList.add('on');
+  pollq.textContent = ''; pollopts.innerHTML = ''; pollfoot.textContent = '';
+  try {
+    const r = await fetch('https://bot.162.35.40.27.sslip.io/web-chat/poll', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ course })
+    });
+    const d = await r.json();
+    if (!d.ok) { pollhead.textContent = 'Poll unavailable'; pollfoot.textContent = d.error || 'Try again later.'; return; }
+    poll = d; pollN = 0; pollScore = 0;
+    showPollQuestion();
+  } catch (e) {
+    pollhead.textContent = 'Poll unavailable';
+    pollfoot.textContent = 'Could not reach the bank just now.';
+  }
+}
+
+function showPollQuestion() {
+  const item = poll.questions[pollN];
+  if (!item) return finishPoll();
+  pollhead.textContent = `${poll.label} | Question ${pollN + 1} of ${poll.questions.length}`;
+  pollq.textContent = item.q;
+  pollopts.innerHTML = '';
+  item.options.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = String.fromCharCode(65 + i) + '. ' + o;
+    b.onclick = () => answerPoll(i, b);
+    pollopts.appendChild(b);
+  });
+  pollfoot.textContent = '';
+}
+
+async function answerPoll(i, btn) {
+  Array.from(pollopts.children).forEach(b => b.disabled = true);
+  try {
+    const r = await fetch('https://bot.162.35.40.27.sslip.io/web-chat/poll-answer', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pollId: poll.pollId, index: i, n: pollN })
+    });
+    const d = await r.json();
+    btn.classList.add(d.ok && d.correct ? 'good' : 'bad');
+    if (d.ok && d.correct) pollScore++;
+    pollfoot.textContent = d.ok
+      ? (d.correct ? 'Correct. ' : 'Correct answer: ' + d.answer + '. ') + (d.why || '')
+      : (d.error || 'Could not check that answer.');
+    pollN++;
+    setTimeout(showPollQuestion, 2600);
+  } catch (e) {
+    pollfoot.textContent = 'Could not check that answer.';
+    Array.from(pollopts.children).forEach(b => b.disabled = false);
+  }
+}
+
+function finishPoll() {
+  pollhead.textContent = 'Poll complete';
+  pollq.textContent = `Score: ${pollScore} / ${poll.questions.length}`;
+  pollopts.innerHTML = '';
+  pollfoot.textContent = 'Want another? Tap Quiz me again, or ask a question below.';
+}
 </script>
 </body>
 </html>
