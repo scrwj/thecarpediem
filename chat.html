@@ -137,8 +137,8 @@ async function ask(q) {
   log.appendChild(typing);
   log.scrollTop = log.scrollHeight;
   send.disabled = true;
+  const maxAttempts = 3;
   try {
-    const maxAttempts = 3;
     let attempts = 0;
     while (attempts < maxAttempts) {
       try {
@@ -184,7 +184,8 @@ const panel = document.getElementById('pollpanel');
 const pollhead = document.getElementById('pollhead');
 const pollq = document.getElementById('pollq');
 const pollopts = document.getElementById('pollopts');
-const pollfoot = document.getElementById('pollfoot');
+const pollfoot = document.getElementBy:138
+  pollfoot = document.getElementById('pollfoot');
 let poll = null, pollN = 0, pollScore = 0;
 
 async function startPoll(course) {
