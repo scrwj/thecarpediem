@@ -6,7 +6,7 @@
 <title>Ask the Bot - THE CARPE DIEM</title>
 <link rel="icon" type="image/webp" href="assets/cd-mark.webp">
 <meta property="og:title" content="Ask the Carpe Diem bot">
-<meta property="og:description" content="The same brain as the WhatsApp bot, here on the website. Ask about notes, banks, quizzes and the community.">
+<meta property="og:description" content="The same brain as the WhatsApp Carpe Diem bot, here on the web. Ask about the notes, question banks, quizzes or the community.">
 <meta property="og:image" content="assets/cd-badge.webp">
 <link rel="stylesheet" href="assets/style.css">
 <style>
@@ -42,8 +42,6 @@
 .pollopts button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;font-size:13.5px;cursor:pointer}
 .pollopts button:hover{border-color:var(--yellow);background:var(--yellow-soft)}
 .pollopts button:disabled{cursor:default;opacity:.75}
-.pollopts button.good{background:#e6f4ea;border-color:var(--green)}
-.pollopts button.bad{background:#fdecea;border-color:#c0392b}
 .pollfoot{font-size:12.5px;color:var(--muted);margin-top:8px;min-height:18px}
 @media(max-width:600px){.chatbar button{padding:0 13px}.bubble{max-width:92%}}
 </style>
@@ -80,7 +78,7 @@
       <button type="button" data-poll="medicine">Quiz me on BMC</button>
       <button type="button">What's in the PHARM D bank?</button>
     </div>
-    <label class="shareline"><input type="checkbox" id="share"> Share my question and the answer to the public anonymous Q&amp;A page, and post the question to the community group anonymously</label>
+    <label class="shareline"><input type="checkbox" id="share"> Share my question and the answer to the public anonymous Q&A page, and post the question to the community group anonymously</label>
     <form class="chatbar" id="bar">
       <input id="msg" autocomplete="off" maxlength="500" placeholder="Type your question..." aria-label="Your question">
       <button type="submit" id="send">Send</button>
@@ -92,7 +90,7 @@
       <div class="pollfoot" id="pollfoot"></div>
     </div>
   </div>
-  <p style="margin-top:14px;font-size:13px;color:var(--muted)"><a href="answers.html" style="text-decoration:underline">Read the public anonymous Q&amp;A</a></p>
+  <p style="margin-top:14px;font-size:13px;color:var(--muted)"><a href="answers.html" style="text-decoration:underline">Read the public anonymous Q&A</a></p>
 </main>
 
 <script>
@@ -105,7 +103,6 @@ const phoneEl = document.getElementById('phone');
 let sid = localStorage.getItem('cd_chat_sid');
 if (!sid) { sid = 'w' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('cd_chat_sid', sid); }
 phoneEl.value = localStorage.getItem('cd_chat_phone') || '';
-phoneEl.addEventListener('change', () => localStorage.setItem('cd_chat_phone', phoneEl.value.trim()));
 
 async function loadHistory() {
   try {
@@ -115,7 +112,6 @@ async function loadHistory() {
     (data.messages || []).forEach(m => { if (m.text) add(m.text, m.role === 'user' ? 'me' : 'bot'); });
   } catch (e) {}
 }
-loadHistory();
 
 function add(text, who) {
   const d = document.createElement('div');
@@ -125,9 +121,11 @@ function add(text, who) {
   log.scrollTop = log.scrollHeight;
   return d;
 }
+
 function linkify(text) {
   return text.replace(/(https?:\/\/[^\s)]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
 }
+
 async function ask(q) {
   q = String(q || '').trim();
   if (!q) return;
@@ -140,20 +138,34 @@ async function ask(q) {
   log.scrollTop = log.scrollHeight;
   send.disabled = true;
   try {
-    const r = await fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: q, sessionId: sid, phone: phoneEl.value.trim(), public: document.getElementById('share').checked })
-    });
-    const data = await r.json();
-    typing.remove();
-    if (data.ok && data.answer) {
-      const b = add(data.answer, 'bot');
-      b.innerHTML = linkify(b.textContent);
-    } else {
-      add('Sorry - ' + (data.error || 'I could not answer that just now.') + ' Try again in a moment.', 'err');
+    const maxAttempts = 3;
+    let attempts = 0;
+    while (attempts < maxAttempts) {
+      try {
+        const r = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: q, sessionId: sid, phone: phoneEl.value.trim(), public: document.getElementById('share').checked })
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const data = await r.json();
+        typing.remove();
+        if (data.ok && data.answer) {
+          const b = add(data.answer, 'bot');
+          b.innerHTML = linkify(b.textContent);
+        } else {
+          add('Sorry - ' + (data.error || 'I could not answer that just now.') + ' Try again in a moment.', 'err');
+        }
+        return;
+      } catch (e) {
+        attempts++;
+        if (attempts < maxAttempts) {
+          typing.textContent = 'still connecting... (' + (attempts + 1) + '/' + maxAttempts + ')';
+          log.scrollTop = log.scrollHeight;
+          await new Promise(r => setTimeout(r, 1500));
+        }
+      }
     }
-  } catch (e) {
     typing.remove();
     add('I could not reach the bot just now. Try again in a moment, or use the site pages in the meantime.', 'err');
   } finally {
@@ -161,6 +173,7 @@ async function ask(q) {
     input.focus();
   }
 }
+
 bar.addEventListener('submit', e => { e.preventDefault(); ask(input.value); });
 document.querySelectorAll('.quick button').forEach(b => b.addEventListener('click', () => {
   if (b.dataset.poll) startPoll(b.dataset.poll);
@@ -244,7 +257,7 @@ function finishPoll() {
       const r = await fetch('https://bot.162.35.40.27.sslip.io/web-chat/poll-result', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ pollId: poll.pollId, score: pollScore, total: poll.questions.length })
-      });
+      };
       const d = await r.json();
       b.textContent = d.ok ? 'Shared anonymously.' : (d.error || 'Could not share.');
     } catch (e) { b.textContent = 'Could not share just now.'; }
@@ -252,6 +265,7 @@ function finishPoll() {
   pollopts.appendChild(b);
   pollfoot.textContent = 'Want another? Tap Quiz me again, or ask a question below.';
 }
+
 </script>
 </body>
 </html>
