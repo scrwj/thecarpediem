@@ -28,12 +28,38 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 .qabank{display:inline-block;margin-top:8px;font:13px Arial;color:var(--accent);text-decoration:none}
 @media(max-width:600px){.course{padding:18px}h2{font-size:19px}p,li{font-size:15px}.top small{display:none}}
 @media print{.top,.tabs{display:none}.course{display:block!important;page-break-before:always;border:0;box-shadow:none}}
+
+/* Collapsible topic sections */
+.topic-card{border:1px solid var(--line);border-radius:10px;margin:14px 0;background:#fff;overflow:hidden;transition:box-shadow .15s}
+.topic-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.topic-header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;cursor:pointer;background:#fafbfc;border-bottom:1px solid var(--line);user-select:none}
+.topic-header h2{margin:0;font-size:18px;color:var(--ink)}
+.topic-arrow{font-size:12px;color:var(--muted);transition:transform .2s}
+.topic-arrow.open{transform:rotate(90deg)}
+.topic-body{padding:0 16px;max-height:0;overflow:hidden;transition:max-height .35s ease}
+.topic-body.open{max-height:2000px}
+@media(max-width:600px){.topic-header{padding:12px 14px}.topic-header h2{font-size:16px}}
+
+/* Expand all / Collapse all controls */
+.topic-controls{display:flex;gap:8px;margin:8px 0 4px}
+.ctrl-btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 12px;border-radius:6px;font-size:13px;cursor:pointer}
+.ctrl-btn:hover{background:#0b1b33;color:#fff}
 </style></head><body>
 <div class="top"><div class="mark">CD</div><b>The Carpe Diem</b><small>Course notes | seizes the semester</small></div>
 <div class="tabs" id="tabs"></div>
 <main>
 <div class="intro"><b>Study Notes</b><br>Concise summaries from course lectures with key concepts explained and practice questions. Each section lists the source lecture. Use the quiz questions to test your recall.</div>
-<section class="course" id="c-pharm"><h1>Pharm D</h1><h2>What pharmacy is and where it came from</h2>
+<div class="topic-controls">
+  <button class="ctrl-btn" onclick="expandAll()">Expand all topics</button>
+  <button class="ctrl-btn" onclick="collapseAll()">Collapse all topics</button>
+</div>
+<section class="course" id="c-pharm"><h1>Pharm D</h1><div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-0')">
+<h2>What pharmacy is and where it came from</h2>
+<span class="topic-arrow" id="topic-pharm-0-arrow">▶</span>
+</div>
+<div id="topic-pharm-0" class="topic-body">
+<h2>What pharmacy is and where it came from</h2>
 <p>Pharmacy is the health profession concerned with the preparation, supply and safe use of medicines. A Pharm D student starts by learning how the profession was formed, because the rules that govern dispensing today are the result of a long history of trial, error and regulation.</p>
 <h3>Key ideas</h3>
 <ul>
@@ -56,6 +82,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. To give the preparation and supply of medicines a dedicated, accountable profession. 2. Medicines information, counselling, clinical support. 3. Because pharmacists handle substances that can harm as well as heal.</p>
 <p class="src-line">Source: INTRODUCTION TO PHARMACY.pptx, History of Pharmacy 2022.pptx, PHARM 161 orientation slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-1')">
+<h2>Introduction to dosage forms</h2>
+<span class="topic-arrow" id="topic-pharm-1-arrow">▶</span>
+</div>
+<div id="topic-pharm-1" class="topic-body">
 <h2>Introduction to dosage forms</h2>
 <p>A dosage form is the physical shape in which a medicine is presented to the patient. The active ingredient is rarely given alone; the formulation determines how much reaches the site of action and how quickly.</p>
 <h3>Key ideas</h3>
@@ -80,6 +114,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. The drug is active; the form delivers it. 2. Bulk and stability. 3. Because the drug is poorly soluble or unstable in solution.</p>
 <p class="src-line">Source: INTRODUCTION TO DOSAGE FORM 2025.pdf, INTRODUCTION TO PHARMACY.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-2')">
+<h2>Galenical and non-galenical aqueous dosage forms</h2>
+<span class="topic-arrow" id="topic-pharm-2-arrow">▶</span>
+</div>
+<div id="topic-pharm-2" class="topic-body">
 <h2>Galenical and non-galenical aqueous dosage forms</h2>
 <p>Galenical preparations are classical extracts of plant or animal material. They remain relevant in Ghana, where herbal and conventional practice overlap.</p>
 <h3>Key ideas</h3>
@@ -104,6 +146,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. Tincture uses alcohol and is more concentrated. 2. It raises osmotic pressure and discourages microbial growth. 3. Solvent and particle size.</p>
 <p class="src-line">Source: GALENICAL DOSAGE FORMS 2026.pdf, NON GALENICAL AQUEOS DOSAGE 2026.pdf.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-3')">
+<h2>Parenterals</h2>
+<span class="topic-arrow" id="topic-pharm-3-arrow">▶</span>
+</div>
+<div id="topic-pharm-3" class="topic-body">
 <h2>Parenterals</h2>
 <p>Parenteral dosage forms are given by injection, bypassing the gastrointestinal tract and the first-pass effect. That advantage comes with a strict requirement: the product must be sterile.</p>
 <h3>Key ideas</h3>
@@ -128,6 +178,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. Pyrogens cause fever and shock when injected directly into the blood. 2. When the drug is destroyed by heat. 3. Because the container is opened repeatedly and may become contaminated.</p>
 <p class="src-line">Source: PARENTERALS 161 2026.pdf.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-4')">
+<h2>The prescription and dispensing</h2>
+<span class="topic-arrow" id="topic-pharm-4-arrow">▶</span>
+</div>
+<div id="topic-pharm-4" class="topic-body">
 <h2>The prescription and dispensing</h2>
 <p>A prescription is a legal order from a prescriber to a pharmacist. Dispensing is the process of interpreting that order, preparing the medicine and advising the patient.</p>
 <h3>Key ideas</h3>
@@ -151,6 +209,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. The directions to the patient. 2. Contact the prescriber and do not dispense until resolved. 3. Dose and timing; common side effects.</p>
 <p class="src-line">Source: Pharm 161 The Prescription.pdf, INTRODUCTION TO PHARMACY.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-5')">
+<h2>Posology and dose calculation</h2>
+<span class="topic-arrow" id="topic-pharm-5-arrow">▶</span>
+</div>
+<div id="topic-pharm-5" class="topic-body">
 <h2>Posology and dose calculation</h2>
 <p>Posology is the science of doses. It asks how much of a medicine to give, how often, and for how long.</p>
 <h3>Key ideas</h3>
@@ -176,6 +242,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. Reduced renal and hepatic clearance and changed body composition. 2. The concentration range between effective and toxic. 3. 120 mg.</p>
 <p class="src-line">Source: PHARM 161 posology 2026.pptx, POSOLOGY 2425.pdf, Posology Guide 2.pdf.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-6')">
+<h2>Pharmaceutical calculations</h2>
+<span class="topic-arrow" id="topic-pharm-6-arrow">▶</span>
+</div>
+<div id="topic-pharm-6" class="topic-body">
 <h2>Pharmaceutical calculations</h2>
 <p>Most dispensing calculations are applications of ratio, proportion and unit conversion. Accuracy matters because the final product goes into a patient.</p>
 <h3>Key ideas</h3>
@@ -201,6 +275,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. 5 g per 100 mL. 2. 50 mL, made up to 500 mL. 3. Because 2 mg is below the reliable weighing range of most balances.</p>
 <p class="src-line">Source: Pharmaceutical calculation (2).pptx, PHARM 161 posology slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-7')">
+<h2>Physico-chemical processes in formulation</h2>
+<span class="topic-arrow" id="topic-pharm-7-arrow">▶</span>
+</div>
+<div id="topic-pharm-7" class="topic-body">
 <h2>Physico-chemical processes in formulation</h2>
 <p>Formulation is applied physical chemistry. Solubility, dissolution, partitioning and surface tension decide whether a drug can be made into a stable, effective product.</p>
 <h3>Key ideas</h3>
@@ -225,6 +307,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Low pH protonates the base, making it ionised and more water soluble.2. Smaller particles have greater surface area and dissolve faster.3. A substance that lowers surface tension and aids wetting or emulsification.</p>
 <p class="src-line">Source: PHYSICO-CHEMICAL PROCESSES 2026.pptx, PHARM 151 slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-8')">
+<h2>Monophasic liquid dosage forms</h2>
+<span class="topic-arrow" id="topic-pharm-8-arrow">▶</span>
+</div>
+<div id="topic-pharm-8" class="topic-body">
 <h2>Monophasic liquid dosage forms</h2>
 <p>A monophasic liquid is a single clear phase. Solutions, syrups, elixirs and aromatic waters are the common examples.</p>
 <h3>Key ideas</h3>
@@ -249,6 +339,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. High sugar concentration discourages microbial growth.2. When the drug is not sufficiently soluble in water.3. Clarity and absence of particles or microbial contamination.</p>
 <p class="src-line">Source: Monophasic Liquid Dosage Forms - 25.pptx, Liquid dosage forms - do.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-9')">
+<h2>Suspensions and why particles settle</h2>
+<span class="topic-arrow" id="topic-pharm-9-arrow">▶</span>
+</div>
+<div id="topic-pharm-9" class="topic-body">
 <h2>Suspensions and why particles settle</h2>
 <p>A suspension is a coarse dispersion of insoluble solid particles in a liquid. The drug is suspended rather than dissolved, so shaking before use is essential.</p>
 <h3>Key ideas</h3>
@@ -273,6 +371,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Because the particles settle on standing, so the dose would otherwise be uneven.2. Settling slows.3. The sediment is loose and redisperses easily.</p>
 <p class="src-line">Source: SUSPENSIONS 2026.pptx, PHARM 162 suspensions slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-10')">
+<h2>Emulsions</h2>
+<span class="topic-arrow" id="topic-pharm-10-arrow">▶</span>
+</div>
+<div id="topic-pharm-10" class="topic-body">
 <h2>Emulsions</h2>
 <p>An emulsion is a mixture of two immiscible liquids stabilised by an emulsifying agent. One liquid forms droplets inside the other.</p>
 <h3>Key ideas</h3>
@@ -297,6 +403,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. The emulsifier and the relative proportions of the phases.2. Creaming is reversible; cracking is not.3. The continuous aqueous phase supports microbial growth.</p>
 <p class="src-line">Source: PHARM 162 PHARMACEUTICAL EMULSIONS (4).pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-11')">
+<h2>Incompatibilities</h2>
+<span class="topic-arrow" id="topic-pharm-11-arrow">▶</span>
+</div>
+<div id="topic-pharm-11" class="topic-body">
 <h2>Incompatibilities</h2>
 <p>An incompatibility occurs when ingredients interact in a way that changes the appearance, strength or safety of a preparation.</p>
 <h3>Key ideas</h3>
@@ -321,6 +435,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. A drug precipitating when two solutions are mixed.2. A pH change can convert a soluble ionised drug into its insoluble unionised form.3. Contact the prescriber and do not dispense an unsafe product.</p>
 <p class="src-line">Source: 162 Incompatibilities 26.pdf, PHARM 162 dispensing slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-12')">
+<h2>Suppositories and surgical aids</h2>
+<span class="topic-arrow" id="topic-pharm-12-arrow">▶</span>
+</div>
+<div id="topic-pharm-12" class="topic-body">
 <h2>Suppositories and surgical aids</h2>
 <p>Suppositories are solid dosage forms inserted into a body cavity, usually the rectum, where they melt or dissolve. Surgical aids include dressings, sutures and absorbent materials used in wound care.</p>
 <h3>Key ideas</h3>
@@ -345,6 +467,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Because the drug takes the place of some base, so the base weight must be reduced.2. At or just below body temperature.3. Because it contacts broken skin and can introduce infection.</p>
 <p class="src-line">Source: pharm 162 suppository slides, PHARM 162 SURGICAL AIDS 2.pdf.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-13')">
+<h2>Atomic structure and bonding in pharmacy</h2>
+<span class="topic-arrow" id="topic-pharm-13-arrow">▶</span>
+</div>
+<div id="topic-pharm-13" class="topic-body">
 <h2>Atomic structure and bonding in pharmacy</h2>
 <p>Physical pharmaceutical chemistry begins at the atomic level because drug behaviour follows from structure.</p>
 <h3>Key ideas</h3>
@@ -369,6 +499,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. The atomic number and the filling rule for shells.2. Water is polar and stabilises the separated ions.3. Covalent and hydrogen bonds.</p>
 <p class="src-line">Source: ATOMIC STRUCTURE_curr.pptx, Lecture 2 Bio-inorganic Chemistry.pdf.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-14')">
+<h2>Metals in the body and inorganic medicines</h2>
+<span class="topic-arrow" id="topic-pharm-14-arrow">▶</span>
+</div>
+<div id="topic-pharm-14" class="topic-body">
 <h2>Metals in the body and inorganic medicines</h2>
 <p>Metal ions are essential in biology and useful in medicine, but the same ions can be toxic in excess.</p>
 <h3>Key ideas</h3>
@@ -393,6 +531,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. It binds the metal into a stable ring complex that can be removed.2. Iron.3. They bind to proteins and disrupt essential functions.</p>
 <p class="src-line">Source: Lecture 2 Bio-inorganic Chemistry.pdf, PHARM 151 slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-15')">
+<h2>The human body: organisation, tissues, muscle and nerves</h2>
+<span class="topic-arrow" id="topic-pharm-15-arrow">▶</span>
+</div>
+<div id="topic-pharm-15" class="topic-body">
 <h2>The human body: organisation, tissues, muscle and nerves</h2>
 <p>Anatomy and physiology give the pharmacist the map on which drugs act.</p>
 <h3>Key ideas</h3>
@@ -418,6 +564,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Epithelial, connective, muscle, nervous.2. Sympathetic.3. It determines where a drug acts and what side effects appear.</p>
 <p class="src-line">Source: Introduction to Anatomy and Physiology1.pptx, Tissues (2026).pptx, Muscle (2026).pptx, PHARM181_CNS.pptx, Autonomic NS_2026.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-16')">
+<h2>Communication skills: words, sentences and paragraphs</h2>
+<span class="topic-arrow" id="topic-pharm-16-arrow">▶</span>
+</div>
+<div id="topic-pharm-16" class="topic-body">
 <h2>Communication skills: words, sentences and paragraphs</h2>
 <p>Clear writing is a professional duty. A prescription, a label or a report that is ambiguous can harm a patient.</p>
 <h3>Key ideas</h3>
@@ -442,6 +596,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. It can lead to the wrong drug, dose or instruction.2. The sentence that states the main idea of the paragraph.3. Add information that is not in the original.</p>
 <p class="src-line">Source: 157 - word classes.pptx, KNUST-COM SKILLS sentence slides, CONCORD IN ENGLISH.pptx, finalPARAGRAPH slides, Comprehension and Summary.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-17')">
+<h2>Communication skills: workplace writing and speaking</h2>
+<span class="topic-arrow" id="topic-pharm-17-arrow">▶</span>
+</div>
+<div id="topic-pharm-17" class="topic-body">
 <h2>Communication skills: workplace writing and speaking</h2>
 <p>The second communication course turns sentence skill into professional documents.</p>
 <h3>Key ideas</h3>
@@ -465,6 +627,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Minutes record decisions; a transcript records everything said.2. The purpose of the letter.3. Without listening, the message is not received or understood.</p>
 <p class="src-line">Source: ENGL 158 CV, Letter Writing, Meeting and Minutes, Memorandum, Report Writing, Oral Communication slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-18')">
+<h2>Informatics for pharmacy</h2>
+<span class="topic-arrow" id="topic-pharm-18-arrow">▶</span>
+</div>
+<div id="topic-pharm-18" class="topic-body">
 <h2>Informatics for pharmacy</h2>
 <p>Pharmacy informatics covers the tools used to find, manage and communicate information.</p>
 <h3>Key ideas</h3>
@@ -490,6 +660,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Hardware is physical; software is instructions.2. It narrows results to records containing both terms.3. So errors can be found and the original values preserved.</p>
 <p class="src-line">Source: PHARM 191 Unit 1 to 6 slides (2025-26), Informatics unit slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-19')">
+<h2>Cognosy: plants, identification and metabolites</h2>
+<span class="topic-arrow" id="topic-pharm-19-arrow">▶</span>
+</div>
+<div id="topic-pharm-19" class="topic-body">
 <h2>Cognosy: plants, identification and metabolites</h2>
 <p>Cognosy is the study of medicines from natural sources, especially plants. It links botany, chemistry and pharmacology.</p>
 <h3>Key ideas</h3>
@@ -514,6 +692,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Preserved reference specimens for identification.2. An alkaloid such as quinine.3. Tissue patterns and inclusions are characteristic of a species.</p>
 <p class="src-line">Source: General Introduction to Pharmacognosy.pptx, taxonomy.pptx, herbarium slides, ERGASTIC CONTENT slides, Pharm 172 metabolites slides, Medicines of animal origin 2026.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-20')">
+<h2>Mathematics and calculus for pharmacy</h2>
+<span class="topic-arrow" id="topic-pharm-20-arrow">▶</span>
+</div>
+<div id="topic-pharm-20" class="topic-body">
 <h2>Mathematics and calculus for pharmacy</h2>
 <p>The mathematics component supports calculations in kinetics, dosing and data analysis.</p>
 <h3>Key ideas</h3>
@@ -540,6 +726,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Instantaneous rate of change.2. ln|x| plus a constant.3. To reduce the expression to standard power terms.</p>
 <p class="src-line">Source: Post sss Math slides (IndicesLogs, Partial Fractions, Permutation Combination, Trig), Calculus unit slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-pharm-21')">
+<h2>Blood, heart and circulation</h2>
+<span class="topic-arrow" id="topic-pharm-21-arrow">▶</span>
+</div>
+<div id="topic-pharm-21" class="topic-body">
 <h2>Blood, heart and circulation</h2>
 <p>Second-semester anatomy turns to the systems that distribute drugs around the body.</p>
 <h3>Key ideas</h3>
@@ -563,8 +757,16 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 <li>Which organ is the main route for excretion of many drugs?</li>
 </ol>
 <p>Answers:1. To bind and carry oxygen.2. They prevent backflow and keep circulation one-way.3. The kidney.</p>
-<p class="src-line">Source: PHYSIOLOGY II blood slides, Pharm 182 Heart, Pharm_182_Blood vessels, Digestive System, Respiratory System, Endocrine System, Immune System, urinary slides.</p><p><a class="qabank" href="assets/quizzes/CarpeDiem_PHARM151_PhysicalPharmChem_MegaQuiz.html">Test yourself in the Pharm D bank -&gt;</a></p></section>
-<section class="course" id="c-medicine"><h1>Medicine HB1</h1><h2>The cell as the basic unit</h2>
+<p class="src-line">Source: PHYSIOLOGY II blood slides, Pharm 182 Heart, Pharm_182_Blood vessels, Digestive System, Respiratory System, Endocrine System, Immune System, urinary slides.</p><p><a class="qabank" href="assets/quizzes/CarpeDiem_PHARM151_PhysicalPharmChem_MegaQuiz.html">Test yourself in the Pharm D bank -&gt;</a></p></section></div>
+</div>
+
+<section class="course" id="c-medicine"><h1>Medicine HB1</h1><div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-0')">
+<h2>The cell as the basic unit</h2>
+<span class="topic-arrow" id="topic-medicine-0-arrow">▶</span>
+</div>
+<div id="topic-medicine-0" class="topic-body">
+<h2>The cell as the basic unit</h2>
 <p>Cell biology is the starting point for medicine because every disease process is ultimately a change in cells.</p>
 <h3>Key ideas</h3>
 <ul>
@@ -588,6 +790,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. ATP production by oxidative phosphorylation.2. A high surface area relative to volume allows efficient exchange.3. Passive transport needs no energy; active transport uses energy to move against a gradient.</p>
 <p class="src-line">Source: 2025 BIOL 151 CELL STRUCTURE, LECTURE-1 2021 BIOL 151 CELL STRUCTURE.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-1')">
+<h2>Microscopy: magnification, resolution and methods</h2>
+<span class="topic-arrow" id="topic-medicine-1-arrow">▶</span>
+</div>
+<div id="topic-medicine-1" class="topic-body">
 <h2>Microscopy: magnification, resolution and methods</h2>
 <p>Microscopy makes the cell visible. Understanding the optics matters because what you can see depends on the instrument, not only on the specimen.</p>
 <h3>Key ideas</h3>
@@ -613,6 +823,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Magnification enlarges; resolution separates close points.2. Phase contrast.3. Electrons have a much shorter wavelength than visible light.</p>
 <p class="src-line">Source: BIOL 151 Cell Structure microscopy lectures.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-2')">
+<h2>Atomic structure and chemical bonding</h2>
+<span class="topic-arrow" id="topic-medicine-2-arrow">▶</span>
+</div>
+<div id="topic-medicine-2" class="topic-body">
 <h2>Atomic structure and chemical bonding</h2>
 <p>Medical chemistry starts with the atom. Bonding and shape explain how drugs bind, how enzymes catalyse, and why some substances are toxic.</p>
 <h3>Key ideas</h3>
@@ -636,6 +854,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Oxygen pulls electrons more strongly than hydrogen and the molecule is bent.2. Covalent.3. Non-polar drugs cross lipid membranes more easily; polar drugs stay in aqueous compartments.</p>
 <p class="src-line">Source: SMS 151 lectures, BIOL 157 atomic structure slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-3')">
+<h2>Carbohydrates</h2>
+<span class="topic-arrow" id="topic-medicine-3-arrow">▶</span>
+</div>
+<div id="topic-medicine-3" class="topic-body">
 <h2>Carbohydrates</h2>
 <p>Carbohydrates are fuels, structural materials and cell-surface signals.</p>
 <h3>Key ideas</h3>
@@ -660,6 +886,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. An alpha-1,4 glycosidic bond, with alpha-1,6 branches.2. The liver.3. Only monosaccharides are absorbed across the intestinal wall.</p>
 <p class="src-line">Source: BIOL 157 carbohydrate lectures.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-4')">
+<h2>Lipids and membranes</h2>
+<span class="topic-arrow" id="topic-medicine-4-arrow">▶</span>
+</div>
+<div id="topic-medicine-4" class="topic-body">
 <h2>Lipids and membranes</h2>
 <p>Lipids are hydrophobic molecules that store energy and build membranes.</p>
 <h3>Key ideas</h3>
@@ -684,6 +918,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Their polar heads face water and non-polar tails avoid it.2. It regulates fluidity and stability.3. They cannot cross the lipid bilayer easily and need a transporter.</p>
 <p class="src-line">Source: BIOL 157 lipid lectures.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-5')">
+<h2>Amino acids and proteins</h2>
+<span class="topic-arrow" id="topic-medicine-5-arrow">▶</span>
+</div>
+<div id="topic-medicine-5" class="topic-body">
 <h2>Amino acids and proteins</h2>
 <p>Proteins are the working molecules of the cell, built from amino acids in an order set by DNA.</p>
 <h3>Key ideas</h3>
@@ -707,6 +949,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. A peptide bond.2. Primary structure.3. It loses its three-dimensional shape and function, but the peptide bonds remain intact.</p>
 <p class="src-line">Source: BIOL 157 Amino acids slides, protein lectures.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-6')">
+<h2>Enzymes and their regulation</h2>
+<span class="topic-arrow" id="topic-medicine-6-arrow">▶</span>
+</div>
+<div id="topic-medicine-6" class="topic-body">
 <h2>Enzymes and their regulation</h2>
 <p>Enzymes make life possible by speeding reactions that would otherwise be too slow.</p>
 <h3>Key ideas</h3>
@@ -733,6 +983,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Activation energy.2. It increases the apparent Km.3. Many coenzymes are derived from vitamins.</p>
 <p class="src-line">Source: BIOL 157 enzyme lectures.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-7')">
+<h2>Nucleic acids and DNA structure</h2>
+<span class="topic-arrow" id="topic-medicine-7-arrow">▶</span>
+</div>
+<div id="topic-medicine-7" class="topic-body">
 <h2>Nucleic acids and DNA structure</h2>
 <p>DNA stores genetic information; RNA transfers and translates it.</p>
 <h3>Key ideas</h3>
@@ -757,6 +1015,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Thymine.2. Three.3. Because base pairing is complementary and predictable.</p>
 <p class="src-line">Source: BIOL 157 nucleic acid lectures.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-8')">
+<h2>Metabolic pathways and biological oxidation</h2>
+<span class="topic-arrow" id="topic-medicine-8-arrow">▶</span>
+</div>
+<div id="topic-medicine-8" class="topic-body">
 <h2>Metabolic pathways and biological oxidation</h2>
 <p>Metabolism is the set of linked reactions that extracts energy from food and builds the molecules the cell needs.</p>
 <h3>Key ideas</h3>
@@ -781,6 +1047,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. In the cytoplasm.2. Oxygen.3. To regenerate NAD+ so glycolysis can continue without the electron transport chain.</p>
 <p class="src-line">Source: BIOL 157 glycolysis and carbohydrate metabolism lectures, Biological Oxidation slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-9')">
+<h2>Vitamins and coenzymes</h2>
+<span class="topic-arrow" id="topic-medicine-9-arrow">▶</span>
+</div>
+<div id="topic-medicine-9" class="topic-body">
 <h2>Vitamins and coenzymes</h2>
 <p>Vitamins are organic compounds the body cannot make in sufficient quantity. Many become coenzymes.</p>
 <h3>Key ideas</h3>
@@ -803,6 +1077,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. A, D, E and K.2. Vitamin K.3. It is stored in fat and accumulates; vitamin C is excreted.</p>
 <p class="src-line">Source: NEW Vitamins.pptx, BIOL 157 lectures.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-10')">
+<h2>Alkenes, alkynes and aromatic compounds</h2>
+<span class="topic-arrow" id="topic-medicine-10-arrow">▶</span>
+</div>
+<div id="topic-medicine-10" class="topic-body">
 <h2>Alkenes, alkynes and aromatic compounds</h2>
 <p>Basic medical chemistry teaches the organic functional groups that appear in drugs and biomolecules.</p>
 <h3>Key ideas</h3>
@@ -826,6 +1108,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Electrophilic addition.2. Addition would destroy aromatic stability.3. The hydrogen adds to the carbon that already has more hydrogens.</p>
 <p class="src-line">Source: SMS 151 2026 Alkenes Alkynes.pdf, AROMATIC COMPOUNDS slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-11')">
+<h2>Carbonyls, carboxylic acids and amines</h2>
+<span class="topic-arrow" id="topic-medicine-11-arrow">▶</span>
+</div>
+<div id="topic-medicine-11" class="topic-body">
 <h2>Carbonyls, carboxylic acids and amines</h2>
 <p>These functional groups are everywhere in medicinal chemistry.</p>
 <h3>Key ideas</h3>
@@ -850,6 +1140,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. The position of the carbonyl group.2. Acid plus alcohol, with loss of water.3. The nitrogen lone pair is shared with the carbonyl.</p>
 <p class="src-line">Source: SMS 151 carbonyls slides, Carboxylic Acids and derivatives slides, Lecture notes AMINES.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-12')">
+<h2>Alkyl halides and stereochemistry</h2>
+<span class="topic-arrow" id="topic-medicine-12-arrow">▶</span>
+</div>
+<div id="topic-medicine-12" class="topic-body">
 <h2>Alkyl halides and stereochemistry</h2>
 <p>Halogen substituents change reactivity, and three-dimensional shape changes biological activity.</p>
 <h3>Key ideas</h3>
@@ -873,6 +1171,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. A carbon with four different groups.2. Receptors are chiral and bind one form preferentially.3. A 50:50 mixture of two enantiomers.</p>
 <p class="src-line">Source: Alkyl Halides and Alcohols slides, SOB STEREOCHEMISTRY slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-13')">
+<h2>Computer appreciation in the health sciences</h2>
+<span class="topic-arrow" id="topic-medicine-13-arrow">▶</span>
+</div>
+<div id="topic-medicine-13" class="topic-body">
 <h2>Computer appreciation in the health sciences</h2>
 <p>Computer literacy supports record keeping, literature searching and data handling.</p>
 <h3>Key ideas</h3>
@@ -898,6 +1204,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Software that manages computer resources and provides a platform for applications.2. The internet is the network; the web is a service on it.3. Because it is confidential and protected by law and ethics.</p>
 <p class="src-line">Source: CSM 177 lecture slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-14')">
+<h2>Communication skills: sentence, ambiguity and writing</h2>
+<span class="topic-arrow" id="topic-medicine-14-arrow">▶</span>
+</div>
+<div id="topic-medicine-14" class="topic-body">
 <h2>Communication skills: sentence, ambiguity and writing</h2>
 <p>Health professionals must write and speak clearly because unclear instructions cause error.</p>
 <h3>Key ideas</h3>
@@ -922,6 +1236,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. A subject and a finite verb expressing a complete thought.2. Move the modifier next to the word it describes.3. New information or the writers own opinion.</p>
 <p class="src-line">Source: KNUST COM SKILLS 157 sentence slides, ambiguity slides, comprehension slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-medicine-15')">
+<h2>Ghanaian Sign Language and deafness</h2>
+<span class="topic-arrow" id="topic-medicine-15-arrow">▶</span>
+</div>
+<div id="topic-medicine-15" class="topic-body">
 <h2>Ghanaian Sign Language and deafness</h2>
 <p>A clinician who can communicate with a deaf patient gives safer care.</p>
 <h3>Key ideas</h3>
@@ -945,8 +1267,16 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 <li>Why might an interpreter be needed?</li>
 </ol>
 <p>Answers:1. No; it is a distinct language with its own grammar.2. Face the person and maintain eye contact.3. Clinical discussions carry detail that simple gestures cannot convey.</p>
-<p class="src-line">Source: CONCEPT OF DEAFNESS.pdf, AYISHA ZIBLIM GSL HANDBOOK.pdf.</p><p><a class="qabank" href="assets/quizzes/CarpeDiem_Medicine_HB1_Exam.html">Test yourself in the Medicine HB1 bank -&gt;</a></p></section>
-<section class="course" id="c-mls"><h1>MLS Level 100</h1><h2>Cell structure and the cell concept</h2>
+<p class="src-line">Source: CONCEPT OF DEAFNESS.pdf, AYISHA ZIBLIM GSL HANDBOOK.pdf.</p><p><a class="qabank" href="assets/quizzes/CarpeDiem_Medicine_HB1_Exam.html">Test yourself in the Medicine HB1 bank -&gt;</a></p></section></div>
+</div>
+
+<section class="course" id="c-mls"><h1>MLS Level 100</h1><div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-0')">
+<h2>Cell structure and the cell concept</h2>
+<span class="topic-arrow" id="topic-mls-0-arrow">▶</span>
+</div>
+<div id="topic-mls-0" class="topic-body">
+<h2>Cell structure and the cell concept</h2>
 <p>The laboratory scientist works with cells daily, whether examining a blood film or culturing a specimen.</p>
 <h3>Key ideas</h3>
 <ul>
@@ -970,6 +1300,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Mitochondria.2. Modifies, sorts and packages proteins.3. Exchange becomes inefficient as volume grows faster than surface area.</p>
 <p class="src-line">Source: Cell Structure slides, Nathaniel Yebuah first semester folder.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-1')">
+<h2>Microscopy and specimen preparation</h2>
+<span class="topic-arrow" id="topic-mls-1-arrow">▶</span>
+</div>
+<div id="topic-mls-1" class="topic-body">
 <h2>Microscopy and specimen preparation</h2>
 <p>Laboratory diagnosis depends on seeing structures reliably.</p>
 <h3>Key ideas</h3>
@@ -994,6 +1332,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Numerical aperture and wavelength.2. It creates contrast without staining or killing cells.3. An air bubble or a fold in the section.</p>
 <p class="src-line">Source: Cell Structure microscopy slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-2')">
+<h2>Elemental composition and atomic structure in biological chemistry</h2>
+<span class="topic-arrow" id="topic-mls-2-arrow">▶</span>
+</div>
+<div id="topic-mls-2" class="topic-body">
 <h2>Elemental composition and atomic structure in biological chemistry</h2>
 <p>Biological chemistry begins with the elements that make living matter and the atoms that combine them.</p>
 <h3>Key ideas</h3>
@@ -1018,6 +1364,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Oxygen, carbon, hydrogen, nitrogen.2. Same atomic number, different mass number.3. It predicts whether a bond is polar.</p>
 <p class="src-line">Source: Lecture 1 Elemental composition of a cell, Lecture 2 Structure of the Atom, Nathaniel Yebuah.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-3')">
+<h2>Chemical bonding and molecular shape</h2>
+<span class="topic-arrow" id="topic-mls-3-arrow">▶</span>
+</div>
+<div id="topic-mls-3" class="topic-body">
 <h2>Chemical bonding and molecular shape</h2>
 <p>Bonding determines the shape and behaviour of every biomolecule.</p>
 <h3>Key ideas</h3>
@@ -1042,6 +1396,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Repulsion between electron domains.2. It is polar and stabilises ions and polar molecules.3. The tendency of non-polar groups to avoid water and associate.</p>
 <p class="src-line">Source: Lecture 3 Bonding parts 1 to 3, Nathaniel Yebuah.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-4')">
+<h2>Carbohydrates, lipids and membranes</h2>
+<span class="topic-arrow" id="topic-mls-4-arrow">▶</span>
+</div>
+<div id="topic-mls-4" class="topic-body">
 <h2>Carbohydrates, lipids and membranes</h2>
 <p>These two groups provide fuel, structure and signalling.</p>
 <h3>Key ideas</h3>
@@ -1066,6 +1428,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. A glycosidic bond.2. Polar heads face water and non-polar tails hide inside.3. Transport, reception, catalysis and adhesion.</p>
 <p class="src-line">Source: Biological Chemistry carbohydrate and lipid lectures.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-5')">
+<h2>Proteins and enzymes in the laboratory</h2>
+<span class="topic-arrow" id="topic-mls-5-arrow">▶</span>
+</div>
+<div id="topic-mls-5" class="topic-body">
 <h2>Proteins and enzymes in the laboratory</h2>
 <p>Proteins are both the subject and the tools of laboratory medicine.</p>
 <h3>Key ideas</h3>
@@ -1090,6 +1460,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Loss of three-dimensional structure without breaking peptide bonds.2. The substrate concentration at half Vmax, reflecting affinity.3. Enzyme activity depends strongly on pH.</p>
 <p class="src-line">Source: Biological Chemistry protein and enzyme lectures.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-6')">
+<h2>Nucleic acids and the genetic code</h2>
+<span class="topic-arrow" id="topic-mls-6-arrow">▶</span>
+</div>
+<div id="topic-mls-6" class="topic-body">
 <h2>Nucleic acids and the genetic code</h2>
 <p>Genetics explains inheritance, variation and many diseases.</p>
 <h3>Key ideas</h3>
@@ -1114,6 +1492,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Uracil.2. Each daughter molecule has one original and one new strand.3. A change that creates an early stop codon.</p>
 <p class="src-line">Source: Biological Chemistry nucleic acid lectures, Medical Genetics slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-7')">
+<h2>Biophysics and energy in living systems</h2>
+<span class="topic-arrow" id="topic-mls-7-arrow">▶</span>
+</div>
+<div id="topic-mls-7" class="topic-body">
 <h2>Biophysics and energy in living systems</h2>
 <p>Biophysics applies the laws of physics to biological processes.</p>
 <h3>Key ideas</h3>
@@ -1138,6 +1524,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Water movement across a selectively permeable membrane toward higher solute concentration.2. No; it changes only the rate.3. Unequal ion distribution and selective permeability.</p>
 <p class="src-line">Source: Biophysics slides, Nathaniel Yebuah first semester folder.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-8')">
+<h2>Medical genetics: inheritance patterns</h2>
+<span class="topic-arrow" id="topic-mls-8-arrow">▶</span>
+</div>
+<div id="topic-mls-8" class="topic-body">
 <h2>Medical genetics: inheritance patterns</h2>
 <p>Genetics is taught early because it explains variation and disease risk.</p>
 <h3>Key ideas</h3>
@@ -1162,6 +1556,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. 3:1 phenotypic.2. The genes must be on different chromosomes or far apart.3. The trait skips generations and unaffected parents can have an affected child.</p>
 <p class="src-line">Source: Medical Genetics slides, Nathaniel Yebuah.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-9')">
+<h2>Chromosomes, cell division and chromosome disorders</h2>
+<span class="topic-arrow" id="topic-mls-9-arrow">▶</span>
+</div>
+<div id="topic-mls-9" class="topic-body">
 <h2>Chromosomes, cell division and chromosome disorders</h2>
 <p>Chromosome errors explain many congenital conditions and cancers.</p>
 <h3>Key ideas</h3>
@@ -1185,6 +1587,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. 23.2. Failure of chromosomes to separate during division.3. Karyotyping.</p>
 <p class="src-line">Source: Medical Genetics chromosome and meiosis slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-10')">
+<h2>Communication skills for laboratory practice</h2>
+<span class="topic-arrow" id="topic-mls-10-arrow">▶</span>
+</div>
+<div id="topic-mls-10" class="topic-body">
 <h2>Communication skills for laboratory practice</h2>
 <p>A laboratory report is a form of communication. Poor writing can turn a correct result into a wrong decision.</p>
 <h3>Key ideas</h3>
@@ -1209,6 +1619,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Agreement between subject and verb.2. Add information absent from the original.3. So the reader can judge the evidence independently.</p>
 <p class="src-line">Source: Communication Skills slides, Nathaniel Yebuah.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-11')">
+<h2>Computer appreciation and data handling</h2>
+<span class="topic-arrow" id="topic-mls-11-arrow">▶</span>
+</div>
+<div id="topic-mls-11" class="topic-body">
 <h2>Computer appreciation and data handling</h2>
 <p>The laboratory depends on computers for records, instruments and analysis.</p>
 <h3>Key ideas</h3>
@@ -1233,6 +1651,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. So changes propagate and errors are easier to find.2. Hardware is physical; software is instructions.3. Patient information is private and legally protected.</p>
 <p class="src-line">Source: Computer Appreciation slides, Nathaniel Yebuah.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-12')">
+<h2>Anatomy in the second semester</h2>
+<span class="topic-arrow" id="topic-mls-12-arrow">▶</span>
+</div>
+<div id="topic-mls-12" class="topic-body">
 <h2>Anatomy in the second semester</h2>
 <p>Laboratory scientists need anatomy to understand where specimens come from and what normal tissue looks like.</p>
 <h3>Key ideas</h3>
@@ -1257,6 +1683,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Epithelial, connective, muscle, nervous.2. The microscopic study of tissue.3. The same structure looks different when cut at another angle.</p>
 <p class="src-line">Source: Second Semester Anatomy slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-13')">
+<h2>Physiology in the second semester</h2>
+<span class="topic-arrow" id="topic-mls-13-arrow">▶</span>
+</div>
+<div id="topic-mls-13" class="topic-body">
 <h2>Physiology in the second semester</h2>
 <p>Physiology explains the function of the systems whose samples the laboratory analyses.</p>
 <h3>Key ideas</h3>
@@ -1281,6 +1715,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. A response that reverses the original change.2. Filters blood, reabsorbs useful solutes and excretes waste.3. It is filtered at a roughly constant rate and not fully reabsorbed.</p>
 <p class="src-line">Source: Second Semester Physiology slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-14')">
+<h2>Laboratory skills and quality assurance</h2>
+<span class="topic-arrow" id="topic-mls-14-arrow">▶</span>
+</div>
+<div id="topic-mls-14" class="topic-body">
 <h2>Laboratory skills and quality assurance</h2>
 <p>Laboratory skill is the practical side of the profession and the main source of reliable results.</p>
 <h3>Key ideas</h3>
@@ -1305,6 +1747,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Running materials of known value with patient samples to monitor the method.2. To set instrument response against a known standard.3. Verify it and report it promptly to the clinician.</p>
 <p class="src-line">Source: Second Semester LAB SKILLS slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-15')">
+<h2>Biochemistry in the second semester</h2>
+<span class="topic-arrow" id="topic-mls-15-arrow">▶</span>
+</div>
+<div id="topic-mls-15" class="topic-body">
 <h2>Biochemistry in the second semester</h2>
 <p>Advanced biochemistry links metabolism to disease and to the tests the laboratory performs.</p>
 <h3>Key ideas</h3>
@@ -1329,6 +1779,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Cytoplasm.2. Amino acid deamination, with ammonia converted to urea in the liver.3. Damage to liver cells releasing enzymes into blood.</p>
 <p class="src-line">Source: Second Semester Biochemistry and Biological Chemistry slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-mls-16')">
+<h2>Psychology and professional behaviour</h2>
+<span class="topic-arrow" id="topic-mls-16-arrow">▶</span>
+</div>
+<div id="topic-mls-16" class="topic-body">
 <h2>Psychology and professional behaviour</h2>
 <p>A laboratory scientist works with people as well as specimens.</p>
 <h3>Key ideas</h3>
@@ -1352,8 +1810,16 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 <li>Why should errors be reported?</li>
 </ol>
 <p>Answers:1. Fatigue and time pressure.2. Understanding another persons experience.3. So the patient can be protected and the system improved.</p>
-<p class="src-line">Source: Second Semester Psychology slides.</p><p><a class="qabank" href="assets/quizzes/CarpeDiem_MLS_Level100_Exam.html">Test yourself in the MLS Level 100 bank -&gt;</a></p></section>
-<section class="course" id="c-herbal"><h1>Herbal Year 1</h1><h2>Introduction to herbal medicine and its terminology</h2>
+<p class="src-line">Source: Second Semester Psychology slides.</p><p><a class="qabank" href="assets/quizzes/CarpeDiem_MLS_Level100_Exam.html">Test yourself in the MLS Level 100 bank -&gt;</a></p></section></div>
+</div>
+
+<section class="course" id="c-herbal"><h1>Herbal Year 1</h1><div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-0')">
+<h2>Introduction to herbal medicine and its terminology</h2>
+<span class="topic-arrow" id="topic-herbal-0-arrow">▶</span>
+</div>
+<div id="topic-herbal-0" class="topic-body">
+<h2>Introduction to herbal medicine and its terminology</h2>
 <p>Herbal medicine is the use of plant material to prevent or treat disease. It is both a long-standing African practice and a modern regulated profession.</p>
 <h3>Key ideas</h3>
 <ul>
@@ -1376,6 +1842,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. An unprocessed plant or plant part used as medicine.2. Different species may have different effects or toxicity.3. It makes the product consistent in composition and effect.</p>
 <p class="src-line">Source: BHM 151 _IKA.pdf, HERBALISM-NEW.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-1')">
+<h2>History and development of herbalism</h2>
+<span class="topic-arrow" id="topic-herbal-1-arrow">▶</span>
+</div>
+<div id="topic-herbal-1" class="topic-body">
 <h2>History and development of herbalism</h2>
 <p>Herbal practice predates written medicine and remains the base of many modern drugs.</p>
 <h3>Key ideas</h3>
@@ -1398,6 +1872,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. The idea that a plants shape or colour indicated its medical use.2. Quinine from cinchona bark.3. A remedy may be ineffective or toxic; systematic testing is required.</p>
 <p class="src-line">Source: HERBALISM-NEW.pptx, BHM 151 history slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-2')">
+<h2>Traditional medicine in Africa and Ghana</h2>
+<span class="topic-arrow" id="topic-herbal-2-arrow">▶</span>
+</div>
+<div id="topic-herbal-2" class="topic-body">
 <h2>Traditional medicine in Africa and Ghana</h2>
 <p>African traditional medicine is a living system with its own theories, practitioners and regulations.</p>
 <h3>Key ideas</h3>
@@ -1420,6 +1902,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Herbalists, birth attendants and spiritual healers.2. The Food and Drugs Authority.3. Herbal products can interact with prescribed drugs or affect test results.</p>
 <p class="src-line">Source: TRADITIONAL MEDICINE PRACTICES IN AFRICA.pptx, BHM HERBAL MED IN GHANA.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-3')">
+<h2>Principles and methods of traditional medicine in different regions</h2>
+<span class="topic-arrow" id="topic-herbal-3-arrow">▶</span>
+</div>
+<div id="topic-herbal-3" class="topic-body">
 <h2>Principles and methods of traditional medicine in different regions</h2>
 <p>Different cultures developed different theories of disease and different ways of preparing remedies.</p>
 <h3>Key ideas</h3>
@@ -1442,6 +1932,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Chinese medicine and Ayurveda.2. A soft moist mass applied to the skin.3. To identify shared principles and understand differences in practice.</p>
 <p class="src-line">Source: Principles and methods of TM in different regions.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-4')">
+<h2>Ethnobotany and plants as sources of drugs</h2>
+<span class="topic-arrow" id="topic-herbal-4-arrow">▶</span>
+</div>
+<div id="topic-herbal-4" class="topic-body">
 <h2>Ethnobotany and plants as sources of drugs</h2>
 <p>Ethnobotany studies the relationship between people and plants, especially the uses people make of them.</p>
 <h3>Key ideas</h3>
@@ -1464,6 +1962,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. The study of how people use plants.2. Communities that provided knowledge should share in the benefits.3. Local name, species, part used, preparation, dose and condition.</p>
 <p class="src-line">Source: ETHNOBOTANY-151.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-5')">
+<h2>Plant taxonomy and identification</h2>
+<span class="topic-arrow" id="topic-herbal-5-arrow">▶</span>
+</div>
+<div id="topic-herbal-5" class="topic-body">
 <h2>Plant taxonomy and identification</h2>
 <p>A plant cannot be used safely if it is not correctly identified.</p>
 <h3>Key ideas</h3>
@@ -1487,6 +1993,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. A two-part Latin name: genus and species.2. One common name may refer to different species.3. A preserved reference sample proving what was studied.</p>
 <p class="src-line">Source: taxonomy bhm 151.pptx, herbarium slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-6')">
+<h2>The role of science in herbalism</h2>
+<span class="topic-arrow" id="topic-herbal-6-arrow">▶</span>
+</div>
+<div id="topic-herbal-6" class="topic-body">
 <h2>The role of science in herbalism</h2>
 <p>Science turns traditional claims into testable, reproducible knowledge.</p>
 <h3>Key ideas</h3>
@@ -1510,6 +2024,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. That the plant material is the species claimed.2. To compare the treatment against a control and measure a real effect.3. To prevent repeated use of ineffective or harmful remedies.</p>
 <p class="src-line">Source: BHM 151-ROLE OF SCIENCE IN HERBALISM.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-7')">
+<h2>The herbal industry: prospects and challenges</h2>
+<span class="topic-arrow" id="topic-herbal-7-arrow">▶</span>
+</div>
+<div id="topic-herbal-7" class="topic-body">
 <h2>The herbal industry: prospects and challenges</h2>
 <p>Herbal medicine is both a health system and an economic sector.</p>
 <h3>Key ideas</h3>
@@ -1532,6 +2054,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Adding an undeclared substance, often a conventional drug, to a herbal product.2. Poor standardisation and limited evidence.3. Identity, purity, strength and contamination.</p>
 <p class="src-line">Source: BHM 151 amponsah.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-8')">
+<h2>Bacteriology and bacterial growth</h2>
+<span class="topic-arrow" id="topic-herbal-8-arrow">▶</span>
+</div>
+<div id="topic-herbal-8" class="topic-body">
 <h2>Bacteriology and bacterial growth</h2>
 <p>Bacteriology supports both pharmacy and herbal practice because contamination and infection affect every product.</p>
 <h3>Key ideas</h3>
@@ -1556,6 +2086,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Gram-positive and Gram-negative bacteria.2. Lag, log, stationary, decline.3. They have a tough coat and low water content.</p>
 <p class="src-line">Source: Bacteriology.pdf, Bacteriology edited yaw.pptx, Bacteria Growth requirements.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-9')">
+<h2>Virology</h2>
+<span class="topic-arrow" id="topic-herbal-9-arrow">▶</span>
+</div>
+<div id="topic-herbal-9" class="topic-body">
 <h2>Virology</h2>
 <p>Viruses are obligate intracellular parasites and are a major cause of disease.</p>
 <h3>Key ideas</h3>
@@ -1579,6 +2117,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. A lipid layer derived from the host membrane surrounding some viruses.2. They use host cell machinery, so selective toxicity is hard.3. It primes immunity before infection.</p>
 <p class="src-line">Source: Virology 2.pptx, Upload Virology Sem. 1 2021.pdf.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-10')">
+<h2>Medical parasitology: helminths</h2>
+<span class="topic-arrow" id="topic-herbal-10-arrow">▶</span>
+</div>
+<div id="topic-herbal-10" class="topic-body">
 <h2>Medical parasitology: helminths</h2>
 <p>Helminths are parasitic worms that cause significant disease in Ghana.</p>
 <h3>Key ideas</h3>
@@ -1602,6 +2148,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Nematodes, trematodes, cestodes.2. Through skin contact with water containing infective larvae.3. Stool.</p>
 <p class="src-line">Source: Helminths Parasitology.pptx, Pharm 263 Med. Parasitology.pptx.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-11')">
+<h2>Pharmacy 151 and 152: chemistry for herbal students</h2>
+<span class="topic-arrow" id="topic-herbal-11-arrow">▶</span>
+</div>
+<div id="topic-herbal-11" class="topic-body">
 <h2>Pharmacy 151 and 152: chemistry for herbal students</h2>
 <p>Physical and organic chemistry support formulation and quality control of herbal products.</p>
 <h3>Key ideas</h3>
@@ -1625,6 +2179,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Delocalised electrons lower the energy of the ring.2. Forming new carbon-carbon bonds.3. Relative affinity for the stationary and mobile phases.</p>
 <p class="src-line">Source: Pharm151 Mrs. Brobbey.pptx, AROMATIC COMPOUNDS_PHARM 152.pptx, Grignard and Alkyl Halides lecture notes.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-12')">
+<h2>Pharmacy 171: pharmacognosy and crude drugs</h2>
+<span class="topic-arrow" id="topic-herbal-12-arrow">▶</span>
+</div>
+<div id="topic-herbal-12" class="topic-body">
 <h2>Pharmacy 171: pharmacognosy and crude drugs</h2>
 <p>Pharmacognosy is the science of medicines derived from natural sources.</p>
 <h3>Key ideas</h3>
@@ -1648,6 +2210,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. A natural material used as medicine before processing.2. Alkaloids and glycosides.3. The concentration of active compounds changes through the growing season.</p>
 <p class="src-line">Source: General Introduction to Pharmacognosy.pdf, herbarium.pdf, Medicines of animal origin.pdf.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-13')">
+<h2>Pharmacy 186: biochemistry of carbohydrates, lipids and enzymes</h2>
+<span class="topic-arrow" id="topic-herbal-13-arrow">▶</span>
+</div>
+<div id="topic-herbal-13" class="topic-body">
 <h2>Pharmacy 186: biochemistry of carbohydrates, lipids and enzymes</h2>
 <p>This course supplies the metabolic foundation for understanding both health and herbal action.</p>
 <h3>Key ideas</h3>
@@ -1672,6 +2242,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Cytoplasm.2. NADPH and ribose-5-phosphate.3. Oxygen.</p>
 <p class="src-line">Source: PHARM 186 carbohydrate, lipid, enzyme, vitamin and oxidation slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-14')">
+<h2>Pharmacy 191: informatics and literature searching</h2>
+<span class="topic-arrow" id="topic-herbal-14-arrow">▶</span>
+</div>
+<div id="topic-herbal-14" class="topic-body">
 <h2>Pharmacy 191: informatics and literature searching</h2>
 <p>Modern practitioners must find and manage information efficiently.</p>
 <h3>Key ideas</h3>
@@ -1695,6 +2273,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. It broadens results to records containing either term.2. So the search can be repeated and updated.3. Check the author, date, journal, method and quality of evidence.</p>
 <p class="src-line">Source: PHARM 191 Units 1 to 6 slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-15')">
+<h2>Communication skills for herbal medicine practitioners</h2>
+<span class="topic-arrow" id="topic-herbal-15-arrow">▶</span>
+</div>
+<div id="topic-herbal-15" class="topic-body">
 <h2>Communication skills for herbal medicine practitioners</h2>
 <p>Herbal practitioners must explain treatment, obtain a history and write records clearly.</p>
 <h3>Key ideas</h3>
@@ -1718,6 +2304,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. A phrase that does not attach clearly to the word it describes.2. Decisions and action points.3. Ambiguous instructions lead to mistakes.</p>
 <p class="src-line">Source: ENG 157 word classes, concord, punctuation, paragraph, ambiguity and summary slides; ENG 158 meeting and minutes slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-16')">
+<h2>Mathematics for herbal medicine students</h2>
+<span class="topic-arrow" id="topic-herbal-16-arrow">▶</span>
+</div>
+<div id="topic-herbal-16" class="topic-body">
 <h2>Mathematics for herbal medicine students</h2>
 <p>MATH 151 supports calculation, measurement and logical reasoning.</p>
 <h3>Key ideas</h3>
@@ -1743,6 +2337,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. A root that cannot be written as a terminating fraction.2. Base case and inductive step.3. 1 + 3x + 3x^2 + x^3.</p>
 <p class="src-line">Source: MATH 151 Indices, Surds, Mathematical Induction, polynomial, Series and sequence, Binomial, Trigonometry slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-17')">
+<h2>Physiology: muscle, nervous system and sensory function</h2>
+<span class="topic-arrow" id="topic-herbal-17-arrow">▶</span>
+</div>
+<div id="topic-herbal-17" class="topic-body">
 <h2>Physiology: muscle, nervous system and sensory function</h2>
 <p>SMS 184 describes how the body works, which helps the herbal student understand both disease and remedies.</p>
 <h3>Key ideas</h3>
@@ -1767,6 +2369,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers:1. Calcium.2. A rapid automatic response to a stimulus.3. Sympathetic.</p>
 <p class="src-line">Source: SMS 184 GENERAL PHYSIOLOGY, Nervous System, MUSCLE PHYSIOLOGY, Sensory Physiology, Skeletal System slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-herbal-18')">
+<h2>Anatomy: epithelium, connective tissue and organisation</h2>
+<span class="topic-arrow" id="topic-herbal-18-arrow">▶</span>
+</div>
+<div id="topic-herbal-18" class="topic-body">
 <h2>Anatomy: epithelium, connective tissue and organisation</h2>
 <p>SMS 186 introduces the structural basis of the body.</p>
 <h3>Key ideas</h3>
@@ -1789,8 +2399,16 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 <li>What is the difference between an exocrine and an endocrine gland?</li>
 </ol>
 <p>Answers:1. Cell packing and amount of extracellular material.2. A thin layer separating epithelium from underlying tissue.3. Exocrine glands secrete onto a surface through a duct; endocrine glands secrete into blood.</p>
-<p class="src-line">Source: SMS 186 New Epithelium and glands, SPECIALConnective Tissue, Intro to Anatomy slides.</p><p><a class="qabank" href="assets/quizzes/CarpeDiem_Herbal_Year1_Exam.html">Test yourself in the Herbal Year 1 bank -&gt;</a></p></section>
-<section class="course" id="c-algebra"><h1>Algebra MATH 157</h1><h2>Sigma notation</h2>
+<p class="src-line">Source: SMS 186 New Epithelium and glands, SPECIALConnective Tissue, Intro to Anatomy slides.</p><p><a class="qabank" href="assets/quizzes/CarpeDiem_Herbal_Year1_Exam.html">Test yourself in the Herbal Year 1 bank -&gt;</a></p></section></div>
+</div>
+
+<section class="course" id="c-algebra"><h1>Algebra MATH 157</h1><div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-0')">
+<h2>Sigma notation</h2>
+<span class="topic-arrow" id="topic-algebra-0-arrow">▶</span>
+</div>
+<div id="topic-algebra-0" class="topic-body">
+<h2>Sigma notation</h2>
 <p>Sigma notation is a compact way to write a long sum. Instead of listing every term, you give a rule for the terms and the range of the counting variable. The capital letter sigma means add up the terms that follow. A first-year student meets it in series, expectation, sums of squares and numerical integration.</p>
 <h3>Key ideas</h3>
 <ul>
@@ -1816,6 +2434,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. 5 + 8 + 11 + 14 = 38. 2. 20 x 21 x 41 / 6 = 2870. 3. The index is a dummy variable; both describe the same sum.</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_1 (Sigma notation), Kwame Piesie.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-1')">
+<h2>Sets, domains and equations</h2>
+<span class="topic-arrow" id="topic-algebra-1-arrow">▶</span>
+</div>
+<div id="topic-algebra-1" class="topic-body">
 <h2>Sets, domains and equations</h2>
 <p>An equation is a statement that two expressions are equal. Solving it means finding every value of the variable that makes the statement true. Before you manipulate any equation you must know which values the variable may take: that allowed range is its domain.</p>
 <h3>Key ideas</h3>
@@ -1842,6 +2468,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. All real numbers except 3 and -3. 2. x = 4 or -1 from squaring, but -1 fails in the original; only 4 works. 3. An identity holds for every value in the domain; a conditional equation holds only for particular values.</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_2 (Equations, domain of a variable, types of equations).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-2')">
+<h2>Linear equations in one and two variables</h2>
+<span class="topic-arrow" id="topic-algebra-2-arrow">▶</span>
+</div>
+<div id="topic-algebra-2" class="topic-body">
 <h2>Linear equations in one and two variables</h2>
 <p>A linear equation has no variable raised above the first power. Its graph is a straight line, and that geometric fact is the fastest way to understand the algebra.</p>
 <h3>Key ideas</h3>
@@ -1867,6 +2501,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. x = 6. 2. x = 3.6, y = 1.6. 3. The left coefficients are in ratio 1:2 but the constants are not, so the lines are parallel.</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_2 (Linear equations in one variable, linear equations in two variables).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-3')">
+<h2>Quadratic equations and inequalities</h2>
+<span class="topic-arrow" id="topic-algebra-3-arrow">▶</span>
+</div>
+<div id="topic-algebra-3" class="topic-body">
 <h2>Quadratic equations and inequalities</h2>
 <p>A quadratic equation has the form ax^2 + bx + c = 0 with a not zero. Its graph is a parabola. There are three reliable methods: factorising, completing the square, and the quadratic formula.</p>
 <h3>Key ideas</h3>
@@ -1892,6 +2534,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. Discriminant 100, so x = 4/3 or -2. 2. k = 6 or -6. 3. Between the roots: -3 &lt;= x &lt;= 4.</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_2 (Types of equations).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-4')">
+<h2>Indices and surds</h2>
+<span class="topic-arrow" id="topic-algebra-4-arrow">▶</span>
+</div>
+<div id="topic-algebra-4" class="topic-body">
 <h2>Indices and surds</h2>
 <p>Indices are shorthand for repeated multiplication. Surds are roots that cannot be simplified to a rational number. Both appear in logarithms, exponential equations and pharmaceutical calculations.</p>
 <h3>Key ideas</h3>
@@ -1916,6 +2566,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. x^4 y^3. 2. 7 sqrt(2). 3. sqrt(7) + sqrt(2).</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_3 (A review of indices), MATH_157_ALGEBRA_1.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-5')">
+<h2>Logarithms and exponential equations</h2>
+<span class="topic-arrow" id="topic-algebra-5-arrow">▶</span>
+</div>
+<div id="topic-algebra-5" class="topic-body">
 <h2>Logarithms and exponential equations</h2>
 <p>A logarithm answers the question: to what power must I raise the base to get this number? If a^x = b, then log base a of b = x. Logarithms turn multiplication into addition and powers into multiplication.</p>
 <h3>Key ideas</h3>
@@ -1941,6 +2599,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. 4. 2. Combine to (x+2)(x-1) = 10, so x = 3 or -4; domain requires x &gt; 1, so x = 3. 3. No real power of a positive base gives a negative number.</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_3 (LOGARITHM, laws of logarithms, review of indices).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-6')">
+<h2>Sequences, series and arithmetic progressions</h2>
+<span class="topic-arrow" id="topic-algebra-6-arrow">▶</span>
+</div>
+<div id="topic-algebra-6" class="topic-body">
 <h2>Sequences, series and arithmetic progressions</h2>
 <p>A sequence is an ordered list of numbers; a series is the sum of its terms. Dosing intervals and any quantity changing by a fixed amount each step use this structure.</p>
 <h3>Key ideas</h3>
@@ -1965,6 +2631,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. 81. 2. 220. 3. 1 + 3 + 5 + 7 + 9 = 25 = 5^2.</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_4 (SEQUENCE AND SERIES, arithmetic progression).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-7')">
+<h2>Geometric progressions and infinite sums</h2>
+<span class="topic-arrow" id="topic-algebra-7-arrow">▶</span>
+</div>
+<div id="topic-algebra-7" class="topic-body">
 <h2>Geometric progressions and infinite sums</h2>
 <p>In a geometric progression each term is multiplied by a constant ratio r to get the next. Growth, decay, compound interest and repeating decimals all use it.</p>
 <h3>Key ideas</h3>
@@ -1988,6 +2662,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. 18/(1 - 1/3) = 27. 2. r^3 = 8, so r = 2. 3. r = 2, so the terms grow without bound.</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_4 (GEOMETRIC PROGRESSION, infinite series).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-8')">
+<h2>Permutations and combinations</h2>
+<span class="topic-arrow" id="topic-algebra-8-arrow">▶</span>
+</div>
+<div id="topic-algebra-8" class="topic-body">
 <h2>Permutations and combinations</h2>
 <p>If changing the order creates a different arrangement, count permutations. If order is irrelevant, count combinations.</p>
 <h3>Key ideas</h3>
@@ -2011,6 +2693,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. 336 and 56. 2. 126. 3. 5!/(2!2!) = 30.</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_5 (PERMUTATION OF OBJECTS, factorial notation, combinations).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-9')">
+<h2>The binomial theorem</h2>
+<span class="topic-arrow" id="topic-algebra-9-arrow">▶</span>
+</div>
+<div id="topic-algebra-9" class="topic-body">
 <h2>The binomial theorem</h2>
 <p>The binomial theorem expands powers of a two-term expression and gives the binomial distribution its probabilities.</p>
 <h3>Key ideas</h3>
@@ -2034,6 +2724,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. 1 + 4x + 6x^2 + 4x^3 + x^4. 2. k = 3 gives 20. 3. 128.</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_5 (binomial coefficients and expansions).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-10')">
+<h2>Straight lines and coordinate geometry</h2>
+<span class="topic-arrow" id="topic-algebra-10-arrow">▶</span>
+</div>
+<div id="topic-algebra-10" class="topic-body">
 <h2>Straight lines and coordinate geometry</h2>
 <p>Coordinate geometry turns geometric questions into algebra. A point is fixed by an ordered pair; a line is fixed by its gradient and one point.</p>
 <h3>Key ideas</h3>
@@ -2058,6 +2756,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. gradient 3/2, intercept 2. 2. 5. 3. Yes, both have gradient 2.</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_6 (STRAIGHT LINE, distance, gradient).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-11')">
+<h2>Trigonometry: ratios, radians and identities</h2>
+<span class="topic-arrow" id="topic-algebra-11-arrow">▶</span>
+</div>
+<div id="topic-algebra-11" class="topic-body">
 <h2>Trigonometry: ratios, radians and identities</h2>
 <p>Trigonometry begins with side ratios in a right triangle and extends to any angle. It is essential for vectors, waves and oscillations.</p>
 <h3>Key ideas</h3>
@@ -2081,6 +2787,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. 1. 2. 3pi/4. 3. sin(theta).</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_7 (TRIGONOMETRY, functions, degree to radian conversion).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-12')">
+<h2>Matrices and determinants</h2>
+<span class="topic-arrow" id="topic-algebra-12-arrow">▶</span>
+</div>
+<div id="topic-algebra-12" class="topic-body">
 <h2>Matrices and determinants</h2>
 <p>A matrix is a rectangular array of numbers. It packages systems of equations and linear transformations into one object.</p>
 <h3>Key ideas</h3>
@@ -2105,6 +2819,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. -1. 2. Transformations do not commute. 3. x = 2, y = 3.</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_8 (Matrices, determinants, multiplication).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-13')">
+<h2>Differentiation</h2>
+<span class="topic-arrow" id="topic-algebra-13-arrow">▶</span>
+</div>
+<div id="topic-algebra-13" class="topic-body">
 <h2>Differentiation</h2>
 <p>A derivative measures how fast a function changes at a point: the gradient of the tangent to the curve.</p>
 <h3>Key ideas</h3>
@@ -2128,6 +2850,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. 10(2x + 3)^4. 2. x = 3 is a minimum at (3, -4). 3. dy/dx = -x/y.</p>
 <p class="src-line">Source: MATH_157_ALGEBRA_10 (The derivative of a function), Kwame Piesie.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-algebra-14')">
+<h2>Integration</h2>
+<span class="topic-arrow" id="topic-algebra-14-arrow">▶</span>
+</div>
+<div id="topic-algebra-14" class="topic-body">
 <h2>Integration</h2>
 <p>Integration reverses differentiation and measures accumulated quantity: area under a curve, distance from velocity, or drug exposure from concentration over time.</p>
 <h3>Key ideas</h3>
@@ -2150,8 +2880,16 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 <li>Integrate x cos(x).</li>
 </ol>
 <p>Answers: 1. x^4 - 2 ln|x| + 5x + C. 2. 8. 3. x sin(x) + cos(x) + C.</p>
-<p class="src-line">Source: MATH_157_ALGEBRA_11 (Integration), Kwame Piesie.</p><p><a class="qabank" href="assets/quizzes/CarpeDiem_Algebra_MATH157_MegaQuiz.html">Test yourself in the Algebra MATH 157 bank -&gt;</a></p></section>
-<section class="course" id="c-statistics"><h1>Statistics STAT 153</h1><h2>What statistics is and how variables are measured</h2>
+<p class="src-line">Source: MATH_157_ALGEBRA_11 (Integration), Kwame Piesie.</p><p><a class="qabank" href="assets/quizzes/CarpeDiem_Algebra_MATH157_MegaQuiz.html">Test yourself in the Algebra MATH 157 bank -&gt;</a></p></section></div>
+</div>
+
+<section class="course" id="c-statistics"><h1>Statistics STAT 153</h1><div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-0')">
+<h2>What statistics is and how variables are measured</h2>
+<span class="topic-arrow" id="topic-statistics-0-arrow">▶</span>
+</div>
+<div id="topic-statistics-0" class="topic-body">
+<h2>What statistics is and how variables are measured</h2>
 <p>Statistics is the discipline of turning observations into decisions. For a laboratory scientist it covers the design of a study, the summary of results, and the judgement of whether a difference is real or could have arisen by chance.</p>
 <h3>Key ideas</h3>
 <ul>
@@ -2176,6 +2914,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. Ordinal. 2. Blood groups are unordered categories, so there is no numerical quantity to average. 3. Discrete: number of white cells counted in a chamber. Continuous: packed cell volume.</p>
 <p class="src-line">Source: Statistical_Methods_1 (Med Sch), STAT_153 slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-1')">
+<h2>Data collection and questionnaire design</h2>
+<span class="topic-arrow" id="topic-statistics-1-arrow">▶</span>
+</div>
+<div id="topic-statistics-1" class="topic-body">
 <h2>Data collection and questionnaire design</h2>
 <p>Good analysis cannot rescue bad data. The way a question is worded and the way subjects are chosen determine what the numbers mean.</p>
 <h3>Key ideas</h3>
@@ -2201,6 +2947,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. Primary data are gathered by the investigator; secondary data were collected by someone else. 2. To find confusing or ambiguous items before the real study. 3. &quot;Do you support the new policy? Yes / No / Undecided.&quot;</p>
 <p class="src-line">Source: NOTES ON QUESTIONNAIRE (Statistical Methods slides), STAT_153 decks.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-2')">
+<h2>Sampling methods</h2>
+<span class="topic-arrow" id="topic-statistics-2-arrow">▶</span>
+</div>
+<div id="topic-statistics-2" class="topic-body">
 <h2>Sampling methods</h2>
 <p>Sampling chooses which members of a population will be observed. The method affects both the accuracy of estimates and the strength of conclusions.</p>
 <h3>Key ideas</h3>
@@ -2227,6 +2981,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. When the population has identifiable subgroups that differ on the measured variable. 2. Sampling error is random and falls with larger samples; bias is systematic and does not. 3. The sample may differ from the population in important ways.</p>
 <p class="src-line">Source: Statistical_Methods_1 to 5 (Med Sch), STAT_153 lecture slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-3')">
+<h2>Organising data: frequency tables and charts</h2>
+<span class="topic-arrow" id="topic-statistics-3-arrow">▶</span>
+</div>
+<div id="topic-statistics-3" class="topic-body">
 <h2>Organising data: frequency tables and charts</h2>
 <p>Raw data are hard to interpret. A frequency table arranges observations into classes, and a chart turns those counts into a picture.</p>
 <h3>Key ideas</h3>
@@ -2252,6 +3014,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. Histogram classes are continuous; bar chart categories are separate. 2. The class midpoint. 3. Find half the total frequency on the vertical axis and read the corresponding value.</p>
 <p class="src-line">Source: Statistical_Methods_2 (Med Sch), GLI STAT 153 quizzes.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-4')">
+<h2>Measures of centre</h2>
+<span class="topic-arrow" id="topic-statistics-4-arrow">▶</span>
+</div>
+<div id="topic-statistics-4" class="topic-body">
 <h2>Measures of centre</h2>
 <p>A measure of centre locates the typical value of a dataset. The mean, median and mode answer slightly different questions.</p>
 <h3>Key ideas</h3>
@@ -2278,6 +3048,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. Mean 7, median 7, mode 4. 2. The median. 3. The mean.</p>
 <p class="src-line">Source: Statistical_Methods_2 and 3 (Med Sch), GLI STAT 153 quizzes.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-5')">
+<h2>Measures of spread</h2>
+<span class="topic-arrow" id="topic-statistics-5-arrow">▶</span>
+</div>
+<div id="topic-statistics-5" class="topic-body">
 <h2>Measures of spread</h2>
 <p>Spread describes how tightly values cluster around the centre. Two datasets can have the same mean but very different variability.</p>
 <h3>Key ideas</h3>
@@ -2302,6 +3080,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. It is in the original units. 2. Mean 4, sum of squares 8, divide by 4 gives 2. 3. When comparing datasets with different units or very different means.</p>
 <p class="src-line">Source: Statistical_Methods_3 (Med Sch), GLI STAT 153 quizzes.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-6')">
+<h2>Probability basics and counting</h2>
+<span class="topic-arrow" id="topic-statistics-6-arrow">▶</span>
+</div>
+<div id="topic-statistics-6" class="topic-body">
 <h2>Probability basics and counting</h2>
 <p>Probability attaches a number between 0 and 1 to the chance of an event. Counting rules supply those numbers when all outcomes are equally likely.</p>
 <h3>Key ideas</h3>
@@ -2328,6 +3114,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. 3/4. 2. 8C3 = 56. 3. No, a person can be both.</p>
 <p class="src-line">Source: Statistical_Methods_1 and 2 (Med Sch), ACING STATS.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-7')">
+<h2>Conditional probability and independence</h2>
+<span class="topic-arrow" id="topic-statistics-7-arrow">▶</span>
+</div>
+<div id="topic-statistics-7" class="topic-body">
 <h2>Conditional probability and independence</h2>
 <p>Conditional probability asks how the chance of an event changes when you know that another event has happened. It is the foundation of diagnostic testing.</p>
 <h3>Key ideas</h3>
@@ -2352,6 +3146,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. The chance of A when B is known to have occurred. 2. Yes, because 0.4 x 0.5 = 0.2. 3. If A occurs, B cannot occur, so knowing A changes the chance of B to zero.</p>
 <p class="src-line">Source: Statistical_Methods_2 (Med Sch), Random Variables slides.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-8')">
+<h2>Bayes theorem and screening tests</h2>
+<span class="topic-arrow" id="topic-statistics-8-arrow">▶</span>
+</div>
+<div id="topic-statistics-8" class="topic-body">
 <h2>Bayes theorem and screening tests</h2>
 <p>Bayes theorem updates a probability when new evidence arrives. In medicine it converts a tests sensitivity and specificity into the chance that a positive result means true disease.</p>
 <h3>Key ideas</h3>
@@ -2377,6 +3179,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. The proportion of true positives among people with the disease. 2. False positives from the large healthy group dominate the true positives. 3. 100 diseased give 99 positives; 900 healthy give 45 false positives; PPV = 99/144 = 0.688.</p>
 <p class="src-line">Source: BAYES THEOREM SIMPLIFIED BY A.M. MED, GLI STAT 153 quizzes.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-9')">
+<h2>Discrete random variables and expectation</h2>
+<span class="topic-arrow" id="topic-statistics-9-arrow">▶</span>
+</div>
+<div id="topic-statistics-9" class="topic-body">
 <h2>Discrete random variables and expectation</h2>
 <p>A random variable assigns a number to each outcome. A discrete random variable takes isolated values and is described by a probability distribution.</p>
 <h3>Key ideas</h3>
@@ -2402,6 +3212,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. 1. 2. 2.5. 3. No; it is a long-run average.</p>
 <p class="src-line">Source: Random Variables slides, Statistical_Methods_4 (Med Sch).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-10')">
+<h2>Binomial and Poisson distributions</h2>
+<span class="topic-arrow" id="topic-statistics-10-arrow">▶</span>
+</div>
+<div id="topic-statistics-10" class="topic-body">
 <h2>Binomial and Poisson distributions</h2>
 <p>These two discrete distributions cover counts of successes and counts of events.</p>
 <h3>Key ideas</h3>
@@ -2427,6 +3245,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. Fixed number of independent trials; constant success probability. 2. e^(-3) = 0.0498. 3. 50 x 0.2 x 0.8 = 8.</p>
 <p class="src-line">Source: Random Variables slides, ACING STATS, GLI STAT 153 quizzes.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-11')">
+<h2>Continuous random variables and the normal distribution</h2>
+<span class="topic-arrow" id="topic-statistics-11-arrow">▶</span>
+</div>
+<div id="topic-statistics-11" class="topic-body">
 <h2>Continuous random variables and the normal distribution</h2>
 <p>A continuous variable can take any value in an interval. The normal distribution is the most important continuous model because many biological measurements are approximately normal.</p>
 <h3>Key ideas</h3>
@@ -2452,6 +3278,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. 1. 2. About 0.68. 3. z = 1.645 gives x = 66.45.</p>
 <p class="src-line">Source: Statistical_Methods_4 and 5 (Med Sch), Statistical_Methods_1 (normal distribution).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-12')">
+<h2>Standard error and confidence intervals</h2>
+<span class="topic-arrow" id="topic-statistics-12-arrow">▶</span>
+</div>
+<div id="topic-statistics-12" class="topic-body">
 <h2>Standard error and confidence intervals</h2>
 <p>A sample mean is only an estimate. The standard error measures its uncertainty, and a confidence interval puts plausible bounds around the population mean.</p>
 <h3>Key ideas</h3>
@@ -2477,6 +3311,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. It halves. 2. t accounts for extra uncertainty in estimating sigma. 3. The procedure captures the true value in 95 percent of repeated samples.</p>
 <p class="src-line">Source: Statistical_Methods_5 (Med Sch), KNUST Stats Exam 100Q.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-13')">
+<h2>Hypothesis testing</h2>
+<span class="topic-arrow" id="topic-statistics-13-arrow">▶</span>
+</div>
+<div id="topic-statistics-13" class="topic-body">
 <h2>Hypothesis testing</h2>
 <p>A hypothesis test decides whether observed data provide enough evidence to reject a claim about a population.</p>
 <h3>Key ideas</h3>
@@ -2502,6 +3344,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. Rejecting a true null. 2. Reject the null. 3. No; it only means the evidence was insufficient.</p>
 <p class="src-line">Source: Statistical_Methods_5 (Med Sch), KNUST Stats Exam 100Q.</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-14')">
+<h2>Chi-square tests</h2>
+<span class="topic-arrow" id="topic-statistics-14-arrow">▶</span>
+</div>
+<div id="topic-statistics-14" class="topic-body">
 <h2>Chi-square tests</h2>
 <p>Chi-square tests compare counts with expected counts. They are used for goodness of fit and for association between two categorical variables.</p>
 <h3>Key ideas</h3>
@@ -2526,6 +3376,14 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 </ol>
 <p>Answers: 1. Row total times column total divided by grand total. 2. (3-1)(4-1) = 6. 3. The chi-square approximation becomes poor.</p>
 <p class="src-line">Source: GLI STAT 153 quizzes, Statistical_Methods_5 (Med Sch).</p>
+</div>
+</div>
+<div class="topic-card">
+<div class="topic-header" onclick="toggle('topic-statistics-15')">
+<h2>Correlation and regression basics</h2>
+<span class="topic-arrow" id="topic-statistics-15-arrow">▶</span>
+</div>
+<div id="topic-statistics-15" class="topic-body">
 <h2>Correlation and regression basics</h2>
 <p>Correlation measures the strength and direction of a linear relationship. Regression goes further and gives an equation for prediction.</p>
 <h3>Key ideas</h3>
@@ -2552,7 +3410,9 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 <p>Answers: 1. A strong negative linear relationship. 2. A third factor may drive both, or the direction may be unclear. 3. Predicting beyond the range of the observed data.</p>
 <p class="src-line">Source: Statistical_Methods_5 (Med Sch), STAT 153 past papers.</p>
 <p><a class="qabank" href="assets/quizzes/CarpeDiem_StatisticalMethods_STAT153_MegaQuiz.html">Test yourself in the Statistics STAT 153 bank →</a></p>
-</section>
+</section></div>
+</div>
+
 
 <script>
 const ids = ["pharm", "medicine", "mls", "herbal", "algebra", "statistics"];
@@ -2572,6 +3432,25 @@ function show(id, btn) {
   document.getElementById('c-' + id).classList.add('on');
   btn.classList.add('on');
   window.scrollTo(0, 0);
+}
+
+function toggle(id) {
+  const el = document.getElementById(id);
+  const arrow = document.getElementById(id + '-arrow');
+  if (!el) return;
+  const open = el.classList.contains('open');
+  el.classList.toggle('open');
+  if (arrow) arrow.classList.toggle('open');
+}
+
+function expandAll() {
+  document.querySelectorAll('.topic-body').forEach(el => el.classList.add('open'));
+  document.querySelectorAll('.topic-arrow').forEach(el => el.classList.add('open'));
+}
+
+function collapseAll() {
+  document.querySelectorAll('.topic-body').forEach(el => el.classList.remove('open'));
+  document.querySelectorAll('.topic-arrow').forEach(el => el.classList.remove('open'));
 }
 </script>
 </body>
