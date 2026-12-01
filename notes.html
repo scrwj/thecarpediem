@@ -2550,12 +2550,29 @@ code{background:#eef2f6;padding:1px 5px;border-radius:4px;font:14px Consolas,mon
 <li>What is extrapolation?</li>
 </ol>
 <p>Answers: 1. A strong negative linear relationship. 2. A third factor may drive both, or the direction may be unclear. 3. Predicting beyond the range of the observed data.</p>
-<p class="src-line">Source: Statistical_Methods_5 (Med Sch), STAT 153 past papers.</p><p><a class="qabank" href="assets/quizzes/CarpeDiem_StatisticalMethods_STAT153_MegaQuiz.html">Test yourself in the Statistics STAT 153 bank -&gt;</a></p></section>
-</main><script>
-const ids=["pharm", "medicine", "mls", "herbal", "algebra", "statistics"];
+<p class="src-line">Source: Statistical_Methods_5 (Med Sch), STAT 153 past papers.</p>
+<p><a class="qabank" href="assets/quizzes/CarpeDiem_StatisticalMethods_STAT153_MegaQuiz.html">Test yourself in the Statistics STAT 153 bank →</a></p>
+</section>
 
-const tabs=document.getElementById('tabs');
-ids.forEach((id,i)=>{const b=document.createElement('button');b.textContent=document.getElementById('c-'+id).querySelector('h1').textContent;b.onclick=()=>show(id,b);tabs.appendChild(b);if(i===0)show(id,b);});
-function show(id,btn){document.querySelectorAll('.course').forEach(c=>c.classList.remove('on'));document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));document.getElementById('c-'+id).classList.add('on');btn.classList.add('on');window.scrollTo(0,0);}
+<script>
+const ids = ["pharm", "medicine", "mls", "herbal", "algebra", "statistics"];
 
-</script></body></html>
+const tabs = document.getElementById('tabs');
+ids.forEach((id, i) => {
+  const b = document.createElement('button');
+  b.textContent = document.getElementById('c-' + id).querySelector('h1').textContent;
+  b.onclick = () => show(id, b);
+  tabs.appendChild(b);
+  if (i === 0) show(id, b);
+});
+
+function show(id, btn) {
+  document.querySelectorAll('.course').forEach(c => c.classList.remove('on'));
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('on'));
+  document.getElementById('c-' + id).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
