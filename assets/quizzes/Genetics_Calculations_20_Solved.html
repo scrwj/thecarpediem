@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genetics Calculations - 20 Solved Problems | THE CARPE DIEM</title>
+<link rel="icon" type="image/webp" href="../cd-mark.webp">
+<style>
+:root{--navy:#0d2a56;--navy-deep:#091c3a;--yellow:#f2b024;--ink:#182234;--muted:#5d6b80;--line:#dbe2ec;--bg:#f7f9fc;--card:#fff;--green:#1e8e5a;--green-soft:#e6f4ea}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--navy)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header.top{background:linear-gradient(120deg,var(--navy),var(--navy-deep));color:#fff;padding:10px 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em;color:#fff;text-decoration:none;font-size:15px}
+.brand small{display:block;font-weight:600;font-size:10.5px;color:#f4d98c;letter-spacing:.14em}
+header.top a.back{color:#dfe7f3;font-size:13px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.12);padding:8px 12px;border-radius:8px}
+.hero{background:linear-gradient(135deg,#0d2a56,#153f78);color:#fff;padding:34px 0 30px}
+.hero h1{font-size:clamp(22px,4vw,34px);line-height:1.2;margin-bottom:8px}
+.hero p{color:#d7e2f2;font-size:15px;max-width:60ch}
+.motto{display:inline-block;margin-top:14px;background:var(--yellow);color:#241a02;font-weight:800;font-size:12px;letter-spacing:.16em;padding:6px 12px;border-radius:6px}
+.bar{background:var(--card);border-bottom:1px solid var(--line);padding:12px 0;position:sticky;top:0;z-index:20}
+.bar .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.bar b{color:var(--navy)}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
+.btn:hover{background:#153f78}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+main{padding:22px 0 60px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(13,42,86,.05)}
+.qn{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.badge{background:var(--navy);color:#fff;font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px}
+.sec{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.02em}
+.qt{font-size:15.5px;font-weight:600;margin-bottom:12px;white-space:pre-wrap}
+.ans{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;font-size:14px;resize:vertical;margin-bottom:10px;background:#fbfcfe}
+.ans:focus{outline:2px solid #cfe0f7;border-color:#9dbde4}
+.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.row{margin-bottom:10px}
+.lbl{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:3px}
+.val{font-size:14.5px;white-space:pre-wrap}
+.mono{font-family:"Consolas","Courier New",monospace;background:var(--green-soft);border-radius:8px;padding:8px 10px;display:inline-block}
+.src{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:4px}
+.note{background:#fdf3d7;border:1px solid #f0dcae;border-radius:12px;padding:14px 16px;font-size:13.5px;margin-bottom:18px}
+footer{background:var(--navy-deep);color:#c9d6e8;padding:26px 0;font-size:12.5px}
+footer a{color:#f4d98c}
+@media(max-width:520px){.q{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../index.html">THE CARPE DIEM<small>THE BEAUTY IN THE GNARLY</small></a>
+  <a class="back" href="../../resources.html">Back to Resources</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Genetics Calculations - 20 solved problems</h1>
+  <p>Probability, expected counts and chi-square for BIOL 153 / Medical Genetics - worked end to end. No options here: solve it yourself, then reveal the working. Written up from Benjamin Abbam's Genetics-Probability Trial and the Carpe Diem bank.</p>
+  <div class="motto">SEIZE THE SEMESTER</div>
+</div></section>
+
+<div class="bar"><div class="wrap">
+  <span><b>20</b> problems</span>
+  <button class="btn ghost" id="revealAll">Show all solutions</button>
+  <button class="btn ghost" id="hideAll">Hide all</button>
+  <span style="color:var(--muted)">Solve first. Looking early feels productive and isn't.</span>
+</div></div>
+
+<main><div class="wrap">
+  <div class="note"><b>How to use this:</b> write your answer in the box (or on paper - honestly, paper is better), then reveal. If your number is right but your reasoning was lucky, read "The thinking" anyway. These are the same 20 problems the bot used to run on Wednesday nights; they live here now, not in the WhatsApp rotation.</div>
+  
+  <article class="q" id="q1">
+    <div class="qn"><span class="badge">Q1</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">A couple plans to have 5 children. Calculate the probability that they will have exactly 3 girls and 2 boys.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="1">Show worked solution</button>
+    <div class="sol" id="sol1" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">P = (5!/3!2!) (1/2)^3 (1/2)^2 = 10/32 = 5/16.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Expand (p + q)^5: the term with 3 girls is 10p^3q^2 = 10(1/2)^5 = 10/32 = 5/16. Same answer, read straight off the binomial expansion.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">Picture the five births as five coin flips. Every complete sequence (girl-girl-girl-boy-boy, and so on) is equally likely. Ask: how many of those sequences have exactly three girls? Count the ways to pick which three of the five spots are girls — that gives 10 patterns out of 32 possible. A little under a third of the time. No formula needed, just counting patterns.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q2">
+    <div class="qn"><span class="badge">Q2</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">What is the probability that a couple will have 4 boys in succession?</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="2">Show worked solution</button>
+    <div class="sol" id="sol2" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">P = (1/2)^4 = 1/16.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Tree diagram: each birth halves the chance — 1/2, then 1/4, then 1/8, then 1/16. Or list all 16 possible 4-birth sequences: only BBBB counts, so 1 in 16.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">Each birth is like a coin flip with a half chance of being a boy. Four boys in a row means four heads in a row — and it gets rarer with every birth. Half, then half again, then half again, then half again: by the fourth baby you are down to one chance in sixteen. You can feel how unlikely that is without writing anything down.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q3">
+    <div class="qn"><span class="badge">Q3</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">If two coins are tossed simultaneously, calculate the probability of obtaining two unmatched sides.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="3">Show worked solution</button>
+    <div class="sol" id="sol3" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">Unmatched sides = HT or TH, so P = 2/4 = 1/2.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Use the complement: P(unmatched) = 1 - P(both the same) = 1 - [P(HH) + P(TT)] = 1 - (1/4 + 1/4) = 1/2.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">Two coins land. Either they match (both heads or both tails) or they don't. The four equally likely outcomes are HH, HT, TH, TT — and two of them are unmatched. So half the time. You can see that just by listing the possibilities; there is no calculation to memorise.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q4">
+    <div class="qn"><span class="badge">Q4</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">A man and his wife are both heterozygous for albinism (Aa x Aa). Calculate the probability that all four of their children will be phenotypically normal.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="4">Show worked solution</button>
+    <div class="sol" id="sol4" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">Normal phenotype chance per child = 3/4, so all four normal = (3/4)^4 = 81/256.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Build it step by step: after 1 child 3/4, after 2 = 9/16, after 3 = 27/64, after 4 = 81/256. Same result by multiplying as you go.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">For each child of two carrier parents, three out of four outcomes are normal — only the aa pairing gives albinism. Each baby is a fresh, independent event. So the chance all four are normal is three-quarters repeated again and again: three-quarters, then nine-sixteenths, then twenty-seven sixty-fourths, then eighty-one two-hundred-fifty-sixths. Very likely.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q5">
+    <div class="qn"><span class="badge">Q5</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">Using the same couple (Aa x Aa), calculate the probability that at least one of the four children will be albino.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="5">Show worked solution</button>
+    <div class="sol" id="sol5" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">P(at least one albino) = 1 - P(all normal) = 1 - (3/4)^4 = 1 - 81/256 = 175/256.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Add the cases directly: P(1) + P(2) + P(3) + P(4) = 108/256 + 54/256 + 12/256 + 1/256 = 175/256. Slower than the complement, but it proves it.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">Think about it backwards. The only way to NOT get at least one albino is for all four children to be normal — which we just worked out. Everything else counts as a win. So 'at least one' is simply 'all the possibilities except the all-normal one'. Start with the whole (1) and take away that one case. That is the logic behind the complement.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q6">
+    <div class="qn"><span class="badge">Q6</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">A hospital records 4 births in one day. Calculate the probability that exactly 2 will be boys and 2 girls.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="6">Show worked solution</button>
+    <div class="sol" id="sol6" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">P = (4!/2!2!) (1/2)^4 = 6/16 = 3/8.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">From the expansion of (p+q)^4, the middle term is 6p^2q^2 = 6(1/2)^4 = 6/16 = 3/8. Or count: of 16 sequences, 6 have two of each.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">List all sixteen possible birth sequences and count the ones with two of each. There are six balanced ones. So six out of sixteen — a bit more than a third. Pure counting; no probability rule required.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q7">
+    <div class="qn"><span class="badge">Q7</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">In a monohybrid cross (Aa x Aa), 800 offspring were obtained. Calculate the expected number of dominant and recessive phenotypes.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="7">Show worked solution</button>
+    <div class="sol" id="sol7" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">Expected dominant = 3/4 x 800 = 600; recessive = 1/4 x 800 = 200.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Ratio-parts method: 3:1 has 4 parts. 800 / 4 = 200 per part. Dominant = 3 x 200 = 600, recessive = 1 x 200 = 200.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">The cross gives three dominant for every one recessive — think of it as families of four offspring. Divide 800 by 4 to get 200 such families. Each family hands you 3 dominant and 1 recessive, so 600 dominant and 200 recessive. Just sharing the total into groups.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q8">
+    <div class="qn"><span class="badge">Q8</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">In a dihybrid cross with an expected 9:3:3:1 ratio, calculate the expected phenotypic numbers out of 1600 offspring.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="8">Show worked solution</button>
+    <div class="sol" id="sol8" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">9/16 x 1600 = 900; 3/16 = 300; 3/16 = 300; 1/16 = 100.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Ratio-parts method: 9+3+3+1 = 16 parts. 1600 / 16 = 100 per part. So 900 : 300 : 300 : 100.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">The 9:3:3:1 ratio has sixteen parts altogether. Split 1600 into sixteen equal shares of 100. Hand out nine shares to the first group, three to the second, three to the third, and one to the last: 900, 300, 300, 100. It is just dividing a pile in proportion.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q9">
+    <div class="qn"><span class="badge">Q9</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">A trihybrid individual (AaBbCc) is testcrossed. Calculate the total number of different phenotypes expected.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="9">Show worked solution</button>
+    <div class="sol" id="sol9" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">A testcross of a trihybrid gives 2^3 = 8 phenotypes.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Forked-line diagram: each of the 3 genes splits into 2 in a testcross. 2 x 2 x 2 = 8 phenotype classes in a 1:1:1:1:1:1:1:1 ratio.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">Each of the three genes has two versions. In a testcross, every gene doubles the possibilities on its own: two, then four, then eight. You end up with eight equally common classes. That is all it is — counting the branches, no algebra.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q10">
+    <div class="qn"><span class="badge">Q10</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">Calculate the number of different kinds of gametes produced by an individual with genotype AaBbCcDd.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="10">Show worked solution</button>
+    <div class="sol" id="sol10" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">Number of gamete kinds = 2^4 = 16.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Forked line: A or a, B or b, C or c, D or d — 2 choices at each of 4 genes. 2 x 2 x 2 x 2 = 16 gametes (ABCD, ABCd, ABcD, ...).</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">Four genes, each with two versions. A gamete simply picks one version from each gene. Count the branches: two choices for the first gene, double for the second, double again for the third, double again for the fourth — sixteen different gametes. Like building a four-letter code where each position has two options.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q11">
+    <div class="qn"><span class="badge">Q11</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">In a monohybrid cross, the observed offspring were 740 tall and 260 dwarf plants. Calculate the chi-square (chi-squared) value.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="11">Show worked solution</button>
+    <div class="sol" id="sol11" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">Expected 750 tall, 250 dwarf. chi-squared = (740-750)^2/750 + (260-250)^2/250 = 100/750 + 100/250 = 0.133 + 0.400 = 0.533.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Make a table: columns O, E, (O-E), (O-E)^2/E. Tall: 740, 750, -10, 0.133. Dwarf: 260, 250, +10, 0.400. Add the last column = 0.533.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">Expected was 750 tall and 250 dwarf. You saw 740 and 260 — only ten plants off in each group. Chi-square is really asking: how big is that slip compared with what you expected? A ten-plant wobble in a group of 750 is tiny. Both wobbles are small, so the total is tiny — about 0.53. The data basically match the prediction.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q12">
+    <div class="qn"><span class="badge">Q12</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">For the data in Question 11, determine the degrees of freedom.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="12">Show worked solution</button>
+    <div class="sol" id="sol12" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">Degrees of freedom = n - 1 = 2 - 1 = 1.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Think of it as free choices: with two classes, once you know the tall count the dwarf count is fixed by the total. Only 1 value can vary, so df = 1.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">You had two groups, tall and dwarf. Once I tell you the tall number, the dwarf number is forced — it is whatever is left out of the thousand. Only one group was free to vary. That single free choice is what 'one degree of freedom' means in plain language.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q13">
+    <div class="qn"><span class="badge">Q13</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">In a dihybrid cross, 1000 offspring were observed as follows: 583 round yellow, 195 round green, 166 wrinkled yellow, and 56 wrinkled green. Calculate the chi-square (chi-squared) value.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="13">Show worked solution</button>
+    <div class="sol" id="sol13" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">Expected 9:3:3:1 of 1000 = 562.5, 187.5, 187.5, 62.5. chi-squared = sum of (O-E)^2/E = 4.18.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Table method: E = 562.5, 187.5, 187.5, 62.5. Terms (O-E)^2/E are about 0.75 + 0.30 + 2.47 + 0.67 = 4.19.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">You expected about 562 round yellow, 187 round green, 187 wrinkled yellow and 63 wrinkled green. Compare each observed number with its expectation. The biggest wobble is the wrinkled yellows — 166 instead of 187, about 21 short. That one class contributes most of the total, roughly 2.5 out of the 4.2. The other three are close to expectation.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q14">
+    <div class="qn"><span class="badge">Q14</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">Using the data in Question 13, state whether the results fit the expected 9:3:3:1 ratio at p = 0.05.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="14">Show worked solution</button>
+    <div class="sol" id="sol14" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">Yes. chi-squared = 4.18 with df = 3 gives p about 0.26, which is greater than 0.05, so the data fit the 9:3:3:1 ratio - fail to reject the hypothesis.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Critical-value route: for df = 3 the 0.05 critical chi-square is 7.815. Your 4.18 is smaller, so you fail to reject the ratio — it fits.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">For this kind of test the cut-off is about 7.8. Your value, 4.18, sits well below it. In plain terms: the wobbles you saw are the sort of ordinary sampling noise you expect from chance. There is no reason to throw out the 9:3:3:1 story.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q15">
+    <div class="qn"><span class="badge">Q15</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">A cross AaBb x AaBb produces 360 offspring. Calculate the expected number of individuals showing both dominant traits.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="15">Show worked solution</button>
+    <div class="sol" id="sol15" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">Both dominant traits = 9/16 x 360 = 202.5, about 203 individuals.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Ratio-parts: 9:3:3:1 has 16 parts. 360 / 16 = 22.5 per part. Both dominant = 9 x 22.5 = 202.5, about 203 plants.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">Split the sixteen parts of 9:3:3:1 across 360 offspring — that is 22.5 per part. The both-dominant group gets nine of those parts, so about 202 or 203 plants. It is nothing more than dividing a total in proportion.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q16">
+    <div class="qn"><span class="badge">Q16</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">Calculate the probability that a couple will have 5 boys in a row.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="16">Show worked solution</button>
+    <div class="sol" id="sol16" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">P = (1/2)^5 = 1/32.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Tree diagram again: 1/2 -&gt; 1/4 -&gt; 1/8 -&gt; 1/16 -&gt; 1/32. Or of 32 equally likely sequences, just one is BBBBB.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">Five coin flips all landing the same way is rare. Halve your way through each birth: a half, a quarter, an eighth, a sixteenth, a thirty-second. One chance in thirty-two. You can almost feel how unlikely that is without any formula.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q17">
+    <div class="qn"><span class="badge">Q17</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">In a trihybrid backcross (AaBbCc x aabbcc), calculate the expected phenotypic ratio.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="17">Show worked solution</button>
+    <div class="sol" id="sol17" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">Expected phenotypic ratio = 1:1:1:1:1:1:1:1.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Gamete route: the heterozygote makes 8 gamete types (ABC, ABc, AbC, Abc, aBC, aBc, abC, abc) each at 1/8; the tester gives only abc. Offspring mirror those 8 equally: 1:1:1:1:1:1:1:1.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">The heterozygous parent makes eight kinds of gametes, each equally often. The tester parent only makes one kind. So whatever the first parent contributes shows straight through in the offspring — eight classes, all the same size. That is why the ratio is one-to-one all the way across.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q18">
+    <div class="qn"><span class="badge">Q18</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">If the probability of having a boy is 0.5, calculate the probability of having at least one boy in three children.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="18">Show worked solution</button>
+    <div class="sol" id="sol18" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">P(at least one boy) = 1 - (1/2)^3 = 1 - 1/8 = 7/8.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Add cases directly: P(1 boy) + P(2 boys) + P(3 boys) = 3/8 + 3/8 + 1/8 = 7/8. No complement needed.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">The only way to have no boys at all is girl-girl-girl, which happens one time in eight. So the other seven times out of eight, you get at least one boy. That is the whole argument — no subtraction formula needed, just one case to exclude.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q19">
+    <div class="qn"><span class="badge">Q19</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">A genetic experiment produced 315 dominant and 108 recessive offspring. Calculate the chi-square (chi-squared) value assuming a 3:1 ratio.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="19">Show worked solution</button>
+    <div class="sol" id="sol19" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">Total = 423. Expected 3:1 = 317.25 dominant, 105.75 recessive. chi-squared = (315-317.25)^2/317.25 + (108-105.75)^2/105.75 = 0.016 + 0.048 = about 0.06.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">Table: total 423, so E = 317.25 dominant and 105.75 recessive. Terms: (315-317.25)^2/317.25 = 0.016 and (108-105.75)^2/105.75 = 0.048. Sum = 0.064.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">For a 3:1 ratio out of 423, you expect about 317 dominant and 106 recessive. You saw 315 and 108 — off by roughly two plants in each group. That is a tiny wobble. Chi-square measures the slip against what you expected; both slips are negligible, so the total is about 0.06 — almost a perfect fit.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+
+  <article class="q" id="q20">
+    <div class="qn"><span class="badge">Q20</span><span class="sec">Probability &amp; Chi-Square Calculations</span></div>
+    <p class="qt">In Question 19, determine whether the observed result fits the expected ratio at p = 0.05.</p>
+    <textarea class="ans" rows="2" placeholder="Your answer (optional) - write it before you look"></textarea>
+    <button class="btn" data-reveal="20">Show worked solution</button>
+    <div class="sol" id="sol20" hidden>
+      <div class="row"><span class="lbl">Answer</span><div class="val mono">Yes. chi-squared about 0.06 is far below the critical value 3.84 at df = 1, p is much greater than 0.05, so the observed result fits the expected 3:1 ratio.</div></div>
+      <div class="row"><span class="lbl">Second way</span><div class="val">p-value route: with df = 1 and chi-square about 0.06, p is around 0.8 — far above 0.05. The data fit the 3:1 ratio comfortably.</div></div>
+      <div class="row"><span class="lbl">The thinking</span><div class="val">A chi-square of 0.06 is nowhere near the cut-off of 3.84. In everyday terms, the observed numbers match the 3:1 expectation almost exactly. Nothing here suggests the ratio is wrong.</div></div>
+      <div class="src">Source: Benjamin Abbam - Genetics-Probability Trial</div>
+    </div>
+  </article>
+</div></main>
+
+<footer><div class="wrap">
+  THE CARPE DIEM - independent, student-led study support for HESA-KNUST. Not an official university or HESA document. Check every answer against your lecturer's material. <a href="../../resources.html">All resources</a>
+</div></footer>
+
+<script>
+(function(){
+  function open(n){ var el = document.getElementById('sol' + n); if(!el) return; el.hidden = false; }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-reveal]'); if(!b) return;
+    var n = b.getAttribute('data-reveal');
+    open(n);
+    b.textContent = 'Solution shown';
+    b.disabled = true;
+    b.style.opacity = .55;
+  });
+  document.getElementById('revealAll').onclick = function(){
+    document.querySelectorAll('.sol').forEach(function(el){ el.hidden = false; });
+    document.querySelectorAll('[data-reveal]').forEach(function(b){ b.textContent='Solution shown'; b.disabled=true; b.style.opacity=.55; });
+  };
+  document.getElementById('hideAll').onclick = function(){
+    document.querySelectorAll('.sol').forEach(function(el){ el.hidden = true; });
+    document.querySelectorAll('[data-reveal]').forEach(function(b){ b.textContent='Show worked solution'; b.disabled=false; b.style.opacity=1; });
+  };
+})();
+</script>
+</body>
+</html>
